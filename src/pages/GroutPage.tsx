@@ -72,7 +72,7 @@ export const GroutPage: React.FC<GroutPageProps> = ({
   return (
     <main id="grout-page-content" className="w-full bg-white text-slate-900">
       {/* 01 Hero - Seamless with #1b589f header */}
-      <section className="pt-32 pb-20 bg-[#1b589f] text-white border-b border-white/15">
+      <section className="pt-32 pb-20 bg-[#1b589f] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl space-y-4">
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.18]">
@@ -98,7 +98,7 @@ export const GroutPage: React.FC<GroutPageProps> = ({
       </section>
 
       {/* 02 시공 과정 */}
-      <section className="py-24 bg-[#f0f6fc] text-slate-900 border-b border-sky-100">
+      <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14 text-center">
             <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center">
@@ -116,11 +116,16 @@ export const GroutPage: React.FC<GroutPageProps> = ({
                 transition={{ duration: 0.5, delay: idx * 0.12, ease: "easeOut" }}
                 className="relative flex flex-col justify-between"
               >
-                <div className="p-5 bg-white border border-sky-200/70 rounded-sm shadow-xs flex flex-col justify-start h-full hover:shadow-md transition-shadow">
-                  <span className="text-lg font-mono font-bold text-[#1b589f]">
-                    {step.step}
-                  </span>
-                  <h3 className="text-base font-bold text-slate-900 mt-1.5 leading-snug">{step.title}</h3>
+                <div className="p-3 bg-[#f0f6fc] flex flex-col justify-start h-full">
+                  <div className="w-full aspect-square overflow-hidden mb-3 bg-[#f0f6fc] flex items-center justify-center p-1">
+                    <img
+                      src={`/jn-${idx + 1}.webp`}
+                      alt={`줄눈 시공 단계 ${step.step} - ${step.title}`}
+                      className="w-full h-full object-contain"
+                      loading="lazy"
+                    />
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900 leading-snug">{step.title}</h3>
                 </div>
 
                 {/* Arrow between cards */}
@@ -155,31 +160,26 @@ export const GroutPage: React.FC<GroutPageProps> = ({
       </section>
 
       {/* 03 주요 시공 공간 */}
-      <section className="py-24 bg-white text-slate-900 border-b border-sky-100">
+      <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
             <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center">
               주요 시공 공간
             </h2>
-            <p className="text-xs text-slate-500 font-mono mt-2 text-center">
-              PRECISION GROUT ZONES
-            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {GROUT_SERVICE.spaces.map((space) => (
+            {GROUT_SERVICE.spaces.map((space, idx) => (
               <div
                 key={space.name}
                 className="bg-[#f8fbfe] border border-sky-200/70 rounded-none text-slate-900 shadow-xs flex flex-col"
               >
-                <div className="overflow-hidden">
-                  <ImagePlaceholder
-                    label={space.placeholderLabel}
-                    subLabel={`${space.className}.jpg`}
-                    className={space.className}
-                    aspectRatio="aspect-4/3"
-                    minHeight="min-h-[180px]"
-                    dark={false}
+                <div className="overflow-hidden aspect-4/3 relative bg-slate-100">
+                  <img
+                    src={`/jk-${idx + 1}.webp`}
+                    alt={`${space.name} 줄눈 시공 대표 사진`}
+                    className="w-full h-full object-cover"
+                    loading="lazy"
                   />
                 </div>
                 <div className="p-5">
@@ -196,7 +196,7 @@ export const GroutPage: React.FC<GroutPageProps> = ({
 
 
       {/* 06 Before / After */}
-      <section className="py-24 bg-[#f0f6fc] text-slate-900 border-b border-sky-100">
+      <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12 text-center">
             <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
@@ -290,7 +290,7 @@ export const GroutPage: React.FC<GroutPageProps> = ({
       </section>
 
       {/* 06-2 도급업자배상책임보험 안심 보증 */}
-      <section className="py-16 sm:py-20 bg-linear-to-b from-[#f8fbfe] via-white to-[#f0f6fc] text-slate-900 border-b border-sky-100 relative overflow-hidden">
+      <section className="py-16 sm:py-20 bg-[#f0f6fc] text-slate-900 relative overflow-hidden">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-center">
             {/* Left: Insurance Certificate Plaque Image */}
@@ -322,7 +322,7 @@ export const GroutPage: React.FC<GroutPageProps> = ({
 
 
       {/* 09 FAQ - 줄눈시공 핵심 질문 */}
-      <section className="py-24 bg-[#f8fbfe] text-slate-900 border-b border-sky-100">
+      <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center">
@@ -368,7 +368,7 @@ export const GroutPage: React.FC<GroutPageProps> = ({
       </section>
 
       {/* 10 전화 상담 CTA */}
-      <section className="py-20 bg-[#eef5fc] border-t border-sky-200 text-slate-900 text-center">
+      <section className="py-20 bg-[#f0f6fc] text-slate-900 text-center">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6"><h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
             줄눈 시공 공간 및 컬러 선택, 유선으로 상담받으세요
           </h2>

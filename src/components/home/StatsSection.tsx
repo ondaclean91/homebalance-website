@@ -47,10 +47,10 @@ export const StatsSection: React.FC = () => {
     <section
       id="home-stats-section"
       ref={ref}
-      className="py-16 bg-[#1b589f] text-white relative overflow-hidden border-y border-sky-900"
+      className="py-16 bg-[#f0f6fc] text-slate-900 relative overflow-hidden"
     >
       {/* Background glow & pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.1)_0%,transparent_60%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(27,88,159,0.06)_0%,transparent_60%)] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 text-center">
@@ -63,13 +63,13 @@ export const StatsSection: React.FC = () => {
               className="flex flex-col items-center justify-between text-center p-4"
             >
               <div>
-                <div className="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center mb-4 mx-auto text-white">
+                <div className="w-12 h-12 rounded-lg bg-[#1b589f]/10 flex items-center justify-center mb-4 mx-auto text-[#1b589f]">
                   {stat.icon}
                 </div>
-                <h3 className="text-sm font-bold uppercase tracking-wider text-sky-200 mb-1">
+                <h3 className="text-sm font-bold uppercase tracking-wider text-[#1b589f] mb-1">
                   {stat.label}
                 </h3>
-                <div className="text-4xl sm:text-5xl font-black font-mono tracking-tight text-white">
+                <div className="text-4xl sm:text-5xl font-black font-mono tracking-tight text-slate-900">
                   <Counter target={stat.value} suffix={stat.suffix} isInView={isInView} />
                 </div>
               </div>

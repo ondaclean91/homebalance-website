@@ -40,6 +40,11 @@ body {
   overflow-wrap: break-word;
 }
 
+/* Enforce sharp right-angled corners on all boxes, cards, buttons, containers, inputs, and elements */
+*, ::before, ::after {
+  border-radius: 0 !important;
+}
+
 /* Custom smooth scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;

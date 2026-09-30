@@ -37,7 +37,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({
   return (
     <main id="reviews-page-content" className="w-full bg-white text-slate-900">
       {/* Top Header - Seamless with #1b589f header */}
-      <section className="pt-32 pb-16 bg-[#1b589f] text-white border-b border-white/15">
+      <section className="pt-32 pb-16 bg-[#1b589f] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl space-y-4">
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.18]">
@@ -57,7 +57,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({
       </section>
 
       {/* Filter Tabs */}
-      <section className="border-b border-sky-200/80 bg-white/95 sticky top-16 z-20 backdrop-blur-md">
+      <section className="border-b border-sky-200/80 bg-[#f0f6fc]/95 sticky top-16 z-20 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
             {categories.map((c) => {
@@ -93,7 +93,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({
       </section>
 
       {/* Review Card List */}
-      <section className="py-16 bg-[#f4f8fc]">
+      <section className="py-16 bg-[#f0f6fc]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-8 pb-3 border-b border-sky-200/70 text-xs font-mono text-slate-500">
             <span>총 {filteredReviews.length}건의 실제 시공 후기</span>
@@ -199,13 +199,10 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({
                 현장 시공 사진
               </span>
               <div>
-                <ImagePlaceholder
-                  label="시공 현장 대표 사진"
-                  subLabel="review-site-photo.jpg"
-                  className="review-detail-photo"
-                  aspectRatio="aspect-16/9"
-                  minHeight="min-h-[180px]"
-                  dark={false}
+                <img
+                  src="/gj-1.webp"
+                  alt="현장 시공 사진"
+                  className="w-full h-auto object-cover rounded-none"
                 />
               </div>
             </div>

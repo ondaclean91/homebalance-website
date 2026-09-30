@@ -19,7 +19,7 @@ export const FinalCtaSection: React.FC = () => {
   return (
     <section
       id="home-final-cta-section"
-      className="py-24 bg-[#eef5fc] text-slate-900 relative overflow-hidden border-t border-sky-200"
+      className="py-24 bg-[#f0f6fc] text-slate-900 relative overflow-hidden"
     >
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center space-y-6">
@@ -37,7 +37,7 @@ export const FinalCtaSection: React.FC = () => {
                 setSubmitted(false);
                 setIsModalOpen(true);
               }}
-              className="w-full sm:w-auto px-8 py-4 bg-[#1b589f] text-white font-bold rounded-lg hover:bg-[#154782] transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer hover-btn-lift text-base"
+              className="w-full sm:w-auto px-8 py-4 bg-[#1b589f] text-white font-bold rounded-none hover:bg-[#154782] transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer hover-btn-lift text-base"
             >
               <span>무료 견적 문의</span>
             </button>
@@ -48,7 +48,7 @@ export const FinalCtaSection: React.FC = () => {
       {/* 가폼(Temporary Consultation Form Modal) */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white text-slate-900 border border-sky-100 w-full max-w-lg rounded-xl shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200">
+          <div className="bg-white text-slate-900 border border-sky-100 w-full max-w-lg rounded-none shadow-2xl flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200">
             <div className="flex items-center justify-between p-5 border-b border-sky-100 bg-sky-50/50">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-[#1b589f]" />

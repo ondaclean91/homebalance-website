@@ -14,7 +14,7 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({
   return (
     <section
       id="home-video-section"
-      className="py-24 bg-[#f0f6fc] text-slate-900 border-b border-sky-100 overflow-hidden relative"
+      className="py-24 bg-[#f0f6fc] text-slate-900 overflow-hidden relative"
     >
       {/* Background glow accents */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-sky-200/50 rounded-full blur-3xl pointer-events-none" />
@@ -28,7 +28,7 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({
         </div>
 
         {/* Video Player Box */}
-        <div className="relative max-w-5xl mx-auto rounded-xl overflow-hidden shadow-2xl border border-sky-700/50 bg-slate-900 group">
+        <div className="relative max-w-5xl mx-auto rounded-none overflow-hidden shadow-2xl border border-sky-700/50 bg-slate-900 group">
           <div className="aspect-video w-full relative flex items-center justify-center">
             {!isPlaying ? (
               <>

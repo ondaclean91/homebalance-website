@@ -19,7 +19,7 @@ export const HomeReviewSection: React.FC<HomeReviewSectionProps> = ({
   return (
     <section
       id="home-reviews-section"
-      className="py-12 sm:py-14 text-slate-900 border-b border-sky-100 overflow-hidden relative"
+      className="py-12 sm:py-14 text-slate-900 overflow-hidden relative"
     >
       {/* Background Image */}
       <div className="absolute inset-0 z-0 pointer-events-none">

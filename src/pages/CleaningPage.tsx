@@ -451,7 +451,7 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
   return (
     <main id="cleaning-page-content" className="w-full bg-white text-slate-900">
       {/* 01 Hero - Seamless with #1b589f header */}
-      <section className="pt-32 pb-20 bg-[#1b589f] text-white border-b border-white/15">
+      <section className="pt-32 pb-20 bg-[#1b589f] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl space-y-4">
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.18]">
@@ -480,7 +480,7 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
       </FadeUpOnScroll>
 
       {/* 공간별 맞춤 청소 케어 구조 및 입체 플랜 */}
-      <section className="py-20 bg-white border-b border-sky-100">
+      <section className="py-20 bg-[#f0f6fc]">
         <FadeUpOnScroll>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-3xl mx-auto mb-12">
@@ -491,7 +491,7 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
 
             <div className="max-w-5xl mx-auto">
               {/* 3D Floorplan with dynamic pointer arrow */}
-              <div className="relative rounded-xl overflow-hidden bg-white mb-16 select-none">
+              <div className="relative rounded-none overflow-hidden bg-[#f0f6fc] mb-16 select-none">
                 <img
                   src="/b-1.webp"
                   alt="홈밸런스 청소 범위 3D 입체 투시도"
@@ -552,7 +552,7 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                   {/* Left: Space Zone Image with sharp rectangular corners */}
                   <div className="lg:col-span-6 flex flex-col">
-                    <div className="relative rounded-none overflow-hidden shadow-md border border-slate-200/80 bg-slate-100 aspect-4/3 w-full h-full min-h-[300px]">
+                    <div className="relative rounded-none overflow-hidden shadow-md border border-slate-200/80 bg-[#f0f6fc] aspect-4/3 w-full h-full min-h-[300px]">
                       <img
                         src={currentSpaceTab.image}
                         alt={`${currentSpaceTab.name} 청소 범위 예시 사진`}
@@ -610,7 +610,7 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
       </section>
 
       {/* 우리집에 필요한 청소는? 섹션 */}
-      <section className="py-20 bg-white text-slate-900 border-b border-sky-100">
+      <section className="py-20 bg-[#f0f6fc] text-slate-900">
         <FadeUpOnScroll>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-3xl mx-auto mb-10">
@@ -745,7 +745,7 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
       </section>
 
       {/* 05 작업 프로세스 */}
-      <section className="py-24 bg-[#f8fbfe] text-slate-900 border-b border-sky-100">
+      <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <FadeUpOnScroll>
           <div className="max-w-[1536px] w-full mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-10 text-center">
@@ -833,7 +833,7 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
       </section>
 
       {/* 07 Before / After 이미지 영역 */}
-      <section className="py-24 bg-[#f0f6fc] text-slate-900 border-b border-sky-100">
+      <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <FadeUpOnScroll>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="mb-14 text-center">
@@ -921,7 +921,7 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
       </section>
 
       {/* 08 관련 고객 후기 */}
-      <section className="py-12 sm:py-14 text-slate-900 border-b border-sky-100 overflow-hidden relative">
+      <section className="py-12 sm:py-14 text-slate-900 overflow-hidden relative">
         {/* Background Image */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           <img
@@ -989,7 +989,7 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
       </section>
 
       {/* 08-2 도급업자배상책임보험 안심 보증 */}
-      <section className="py-16 sm:py-20 bg-linear-to-b from-[#f8fbfe] via-white to-[#f0f6fc] text-slate-900 border-b border-sky-100 relative overflow-hidden">
+      <section className="py-16 sm:py-20 bg-[#f0f6fc] text-slate-900 relative overflow-hidden">
         <FadeUpOnScroll>
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-center">
@@ -1021,7 +1021,7 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
       </section>
 
       {/* 09 FAQ */}
-      <section className="py-24 bg-[#f8fbfe] text-slate-900 border-b border-sky-100">
+      <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <FadeUpOnScroll>
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12"><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">

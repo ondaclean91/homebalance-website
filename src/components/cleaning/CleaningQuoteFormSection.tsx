@@ -290,7 +290,7 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
   const todayString = new Date().toISOString().split("T")[0];
 
   return (
-    <section className="py-20 sm:py-24 bg-linear-to-b from-[#f4f8fc] via-white to-[#f0f6fc] text-slate-900 border-t border-sky-100 relative">
+    <section className="py-20 sm:py-24 bg-[#f0f6fc] text-slate-900 relative">
       <motion.div
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}

@@ -5,7 +5,7 @@ export const BrandMessageSection: React.FC = () => {
   return (
     <section
       id="home-brand-message-section"
-      className="py-14 sm:py-20 bg-gradient-to-b from-[#f4f8fc] to-white relative overflow-hidden text-center border-t border-sky-100"
+      className="py-14 sm:py-20 bg-[#f0f6fc] relative overflow-hidden text-center"
     >
       {/* Background decorative elements */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(27,88,159,0.04)_0%,transparent_70%)] pointer-events-none" />

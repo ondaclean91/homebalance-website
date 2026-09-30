@@ -71,7 +71,7 @@ export const OurServicesSection: React.FC<OurServicesSectionProps> = ({
   return (
     <section
       id="home-services-section"
-      className="py-24 bg-white text-slate-900 border-b border-sky-100 overflow-hidden"
+      className="py-24 bg-[#f0f6fc] text-slate-900 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Top Title */}

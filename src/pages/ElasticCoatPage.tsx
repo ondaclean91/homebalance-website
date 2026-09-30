@@ -24,7 +24,7 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
   return (
     <main id="elastic-coat-page-content" className="w-full bg-white text-slate-900">
       {/* 01 Hero - Seamless with #1b589f header */}
-      <section className="pt-32 pb-20 bg-[#1b589f] text-white border-b border-white/15">
+      <section className="pt-32 pb-20 bg-[#1b589f] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl space-y-4">
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.18]">
@@ -50,7 +50,7 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
       </section>
 
       {/* 02 탄성코트 소개 & 원리 */}
-      <section className="py-24 bg-[#f0f6fc] text-slate-900 border-b border-sky-100">
+      <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6"><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
@@ -83,7 +83,7 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
       </section>
 
       {/* 03 탄성코트가 필요한 이유 */}
-      <section className="py-24 bg-white text-slate-900 border-b border-sky-100">
+      <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14"><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
               탄성코트 시공이 필요한 4가지 이유
@@ -112,7 +112,7 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
       </section>
 
       {/* 04 시공 가능 공간 */}
-      <section className="py-24 bg-[#f0f6fc] text-slate-900 border-b border-sky-100">
+      <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-14">
             <div><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
@@ -153,7 +153,7 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
       </section>
 
       {/* 05 시공 과정 */}
-      <section className="py-24 bg-white text-slate-900 border-b border-sky-100">
+      <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14"><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
               탄성코트 정밀 뿜칠 공정
@@ -180,7 +180,7 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
       </section>
 
       {/* 06 Before / After */}
-      <section className="py-24 bg-[#f0f6fc] text-slate-900 border-b border-sky-100">
+      <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14"><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
               발코니 곰팡이 개선 전후 비교
@@ -246,7 +246,7 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
       </section>
 
       {/* 07 탄성코트 특징: 도료 등급 */}
-      <section className="py-24 bg-white text-slate-900 border-b border-sky-100">
+      <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14"><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
               도료 등급 및 성분 특성
@@ -276,7 +276,7 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
       </section>
 
       {/* 08 관련 후기 & 09 FAQ */}
-      <section className="py-24 bg-[#f8fbfe] text-slate-900 border-b border-sky-100">
+      <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div><h3 className="text-2xl font-bold text-slate-900 mb-6">
@@ -329,7 +329,7 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
       </section>
 
       {/* 10 전화 상담 CTA */}
-      <section className="py-20 bg-[#eef5fc] border-t border-sky-200 text-slate-900 text-center">
+      <section className="py-20 bg-[#f0f6fc] text-slate-900 text-center">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6"><h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
             발코니 면적과 벽체 컨디션, 전화로 맞춤 상담하세요
           </h2>

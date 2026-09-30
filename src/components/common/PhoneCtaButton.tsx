@@ -40,7 +40,7 @@ export const PhoneCtaButton: React.FC<PhoneCtaButtonProps> = ({
     dark:
       "bg-[#1b589f] text-white hover:bg-[#15467e] shadow-sm font-semibold",
     compact:
-      "bg-[#1b589f] text-white hover:bg-[#15467e] px-3 py-1.5 text-xs font-semibold rounded-full shadow-xs",
+      "bg-[#1b589f] text-white hover:bg-[#15467e] px-3 py-1.5 text-xs font-semibold rounded-none shadow-xs",
   };
 
   const iconSizes = {
@@ -54,7 +54,7 @@ export const PhoneCtaButton: React.FC<PhoneCtaButtonProps> = ({
     <a
       id={id}
       href={PHONE_TEL_LINK}
-      className={`inline-flex items-center justify-center font-medium rounded-sm transition-all duration-200 cursor-pointer select-none group whitespace-nowrap ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
+      className={`inline-flex items-center justify-center font-medium rounded-none transition-all duration-200 cursor-pointer select-none group whitespace-nowrap ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
       aria-label={`${label} - ${PHONE_NUMBER}`}
       title={`전화 연결: ${PHONE_NUMBER}`}
     >

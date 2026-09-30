@@ -48,7 +48,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
   return (
     <main id="brand-page-content" className="w-full bg-white text-slate-900">
       {/* 01 Brand Hero - Seamless with #1b589f header */}
-      <section className="pt-32 pb-24 bg-[#1b589f] text-white border-b border-white/15">
+      <section className="pt-32 pb-24 bg-[#1b589f] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             {/* 헤드카피 */}
@@ -107,7 +107,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 02 Home+Balance 소개 */}
-      <section ref={section2Ref} className="py-24 bg-[#f0f6fc] text-slate-900 border-b border-sky-100 overflow-hidden">
+      <section ref={section2Ref} className="py-24 bg-[#f0f6fc] text-slate-900 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div
@@ -152,7 +152,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 03 좋은 서비스는 결과로 말합니다 */}
-      <section ref={section3Ref} className="py-24 bg-white text-slate-900 border-b border-sky-100 overflow-hidden">
+      <section ref={section3Ref} className="py-24 bg-[#f0f6fc] text-slate-900 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div
@@ -197,7 +197,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 04 공간마다 필요한 방법은 다릅니다 */}
-      <section ref={section4Ref} className="py-24 bg-[#f0f6fc] text-slate-900 border-b border-sky-100 overflow-hidden">
+      <section ref={section4Ref} className="py-24 bg-[#f0f6fc] text-slate-900 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div
@@ -240,7 +240,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 05 사람과 공간 사이의 균형 */}
-      <section ref={section5Ref} className="py-24 bg-white text-slate-900 border-b border-sky-100 overflow-hidden">
+      <section ref={section5Ref} className="py-24 bg-[#f0f6fc] text-slate-900 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div
@@ -285,7 +285,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 06 삶의 균형을 맞추다 */}
-      <section ref={section6Ref} className="py-24 bg-[#f0f6fc] text-slate-900 border-b border-sky-100 overflow-hidden">
+      <section ref={section6Ref} className="py-24 bg-[#f0f6fc] text-slate-900 overflow-hidden">
         <div
           className={`max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 transition-all duration-1000 ease-out transform ${
             section6Visible
@@ -305,7 +305,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 홈밸런스 핵심 서비스 바로가기 섹션 */}
-      <section className="py-0 bg-white border-b border-sky-100">
+      <section className="py-0 bg-[#f0f6fc]">
         <div className="w-full px-0">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-0">
             {/* 패널 1: 청소 */}
@@ -372,7 +372,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 07 전화 상담 CTA */}
-      <section className="py-20 bg-[#eef5fc] border-t border-sky-200 text-slate-900">
+      <section className="py-20 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 text-left">
           <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
             홈밸런스와 지금 상담해 보세요
