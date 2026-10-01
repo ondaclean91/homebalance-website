@@ -491,7 +491,7 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
 
             <div className="max-w-5xl mx-auto">
               {/* 3D Floorplan with dynamic pointer arrow */}
-              <div className="relative rounded-none overflow-hidden bg-[#f0f6fc] mb-16 select-none">
+              <div className="relative rounded-none overflow-hidden bg-[#f0f6fc] mt-10 sm:mt-0 mb-16 select-none">
                 <img
                   src="/b-1.webp"
                   alt="홈밸런스 청소 범위 3D 입체 투시도"
@@ -505,22 +505,25 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
                     className="absolute pointer-events-none transition-all duration-500 ease-out z-20 flex flex-col items-center -translate-x-1/2 -translate-y-full"
                     style={{
                       left: `${currentSpaceTab.pinX}%`,
-                      top: `${currentSpaceTab.pinY}%`,
+                      // Move pointer slightly down on mobile if it hits top edge (using a simplified clamp)
+                      top: `max(10%, ${currentSpaceTab.pinY}%)`,
                     }}
                   >
                     {/* Space Badge */}
-                    <div className="bg-[#1b589f] text-white text-xs sm:text-sm font-extrabold px-3 py-1.5 shadow-lg flex items-center gap-1.5 border border-white tracking-tight animate-bounce">
-                      <span className="w-2 h-2 rounded-full bg-cyan-300 animate-ping inline-block" />
+                    <div className={`bg-[#1b589f] text-white text-[10px] sm:text-sm font-extrabold px-2 sm:px-3 py-1 sm:py-1.5 shadow-lg flex items-center gap-1 border border-white tracking-tight animate-bounce ${
+                      (currentSpaceTab.id === 'entrance' || currentSpaceTab.id === 'bathroom') ? 'flex-row-reverse' : ''
+                    }`}>
+                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-300 animate-ping inline-block" />
                       <span>{currentSpaceTab.name}</span>
                     </div>
 
-                    {/* Downward Arrow */}
-                    <div className="w-0 h-0 border-x-[8px] border-x-transparent border-t-[12px] border-t-[#1b589f] -mt-[1px] drop-shadow-md" />
+                    {/* Downward Arrow - Hidden on mobile */}
+                    <div className="hidden sm:block w-0 h-0 border-x-6 sm:border-x-[8px] border-x-transparent border-t-[10px] sm:border-t-[12px] border-t-[#1b589f] -mt-[1px] drop-shadow-md" />
 
-                    {/* Pulsing Beacon Ground Ring */}
-                    <div className="relative -mt-1 w-6 h-6 flex items-center justify-center">
-                      <span className="absolute w-6 h-6 rounded-full bg-[#1b589f]/40 animate-ping" />
-                      <span className="relative w-3.5 h-3.5 rounded-full bg-[#1b589f] border-2 border-white shadow-md" />
+                    {/* Pulsing Beacon Ground Ring - Hidden on mobile */}
+                    <div className="hidden sm:relative -mt-1 w-4 h-4 sm:w-6 sm:h-6 sm:flex items-center justify-center">
+                      <span className="absolute w-4 h-4 sm:w-6 sm:h-6 rounded-full bg-[#1b589f]/40 animate-ping" />
+                      <span className="relative w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full bg-[#1b589f] border-2 border-white shadow-md" />
                     </div>
                   </div>
                 )}
@@ -744,18 +747,37 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
         </FadeUpOnScroll>
       </section>
 
-      {/* 05 작업 프로세스 */}
+      {/* 04 작업 프로세스 */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <FadeUpOnScroll>
-          <div className="max-w-[1536px] w-full mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-10 text-center">
+          <motion.div
+            variants={{
+              hidden: { opacity: 0 },
+              visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
+            }}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+          >
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 20 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+              }}
+              className="text-center mb-10"
+            >
               <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center">
-                홈밸런스의 약속
+                홈밸런스가 지키려는 약속
               </h2>
-            </div>
+            </motion.div>
 
             {/* Horizontal Scrollable Row (1 to 6 in infinite loop, auto-slides every 3s) */}
-            <div
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 20 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+              }}
               ref={promisesScrollRef}
               onScroll={handlePromisesScroll}
               onMouseEnter={() => setIsAutoScrollPaused(true)}
@@ -803,10 +825,16 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
                   </div>
                 );
               })}
-            </div>
+            </motion.div>
 
             {/* Left / Right Scroll Navigation Buttons placed below cards */}
-            <div className="mt-8 flex items-center justify-center gap-3">
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, y: 20 },
+                visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+              }}
+              className="mt-8 flex items-center justify-center gap-3"
+            >
               <button
                 type="button"
                 onClick={() => scrollPromises("left")}
@@ -827,8 +855,8 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
               >
                 <ChevronRight className="w-5 h-5 stroke-[2.2]" />
               </button>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </FadeUpOnScroll>
       </section>
 
@@ -1067,7 +1095,6 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
       {/* 10 온라인 무료 견적 신청 폼 */}
       <CleaningQuoteFormSection
         onInquirySubmitted={onAddInquiry}
-        onNavigateToAdmin={() => onNavigate("admin")}
       />
     </main>
   );

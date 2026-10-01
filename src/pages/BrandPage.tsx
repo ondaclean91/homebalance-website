@@ -50,58 +50,24 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
       {/* 01 Brand Hero - Seamless with #1b589f header */}
       <section className="pt-32 pb-24 bg-[#1b589f] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* 헤드카피 */}
-            <div className="lg:col-span-6 space-y-5">
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.18]">
-                <motion.div
-                  initial={{ opacity: 0, y: 25 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-                >
-                  공간이 달라지면
-                </motion.div>
-                <motion.div
-                  initial={{ opacity: 0, y: 25 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
-                  className="text-blue-100 mt-2"
-                >
-                  일상도 달라집니다
-                </motion.div>
-              </h1>
-            </div>
-
-            {/* 영상 삽입 공간 (16:9 반응형 비디오 컨테이너) */}
-            <div className="lg:col-span-6">
-              <div className="relative w-full aspect-video rounded-sm overflow-hidden bg-slate-900 border border-white/20 shadow-2xl group flex items-center justify-center">
-                {/* 비디오 태그 또는 유튜브 임베드가 들어갈 공간 (직접 src를 연결하여 사용 가능) */}
-                <video
-                  className="w-full h-full object-cover hidden"
-                  controls
-                  playsInline
-                  poster="/images/brand-video-poster.jpg"
-                >
-                  <source src="/videos/brand-intro.mp4" type="video/mp4" />
-                </video>
-
-                {/* 영상 플레이스홀더 UI */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/60 to-slate-900/40 flex flex-col items-center justify-center p-6 text-center">
-                  <div className="w-16 h-16 rounded-full bg-white/15 backdrop-blur-sm border border-white/30 flex items-center justify-center group-hover:scale-110 group-hover:bg-[#1b589f] transition-all duration-300 shadow-lg cursor-pointer mb-3">
-                    <Play className="w-7 h-7 text-white fill-white ml-0.5" />
-                  </div>
-                  <p className="text-white font-semibold text-base sm:text-lg">
-                    홈밸런스 브랜드 영상
-                  </p>
-                  <p className="text-blue-200 text-xs sm:text-sm mt-1">
-                    영상 파일(MP4) 또는 유튜브 임베드를 여기에 바로 적용할 수 있습니다
-                  </p>
-                  <span className="inline-block mt-3 px-2.5 py-1 text-[11px] font-mono tracking-wider text-blue-100 bg-white/10 rounded-xs border border-white/15">
-                    16:9 • HD VIDEO
-                  </span>
-                </div>
-              </div>
-            </div>
+          <div className="max-w-4xl space-y-5">
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.18]">
+              <motion.div
+                initial={{ opacity: 0, y: 25 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+              >
+                공간이 달라지면
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 25 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
+                className="text-blue-100 mt-2 ml-10"
+              >
+                일상도 달라집니다
+              </motion.div>
+            </h1>
           </div>
         </div>
       </section>

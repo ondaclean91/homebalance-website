@@ -87,12 +87,10 @@ const BALCONY_OPTIONS = [
 
 interface CleaningQuoteFormSectionProps {
   onInquirySubmitted?: (inquiry: InquiryItem) => void;
-  onNavigateToAdmin?: () => void;
 }
 
 export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> = ({
   onInquirySubmitted,
-  onNavigateToAdmin,
 }) => {
   const [serviceType, setServiceType] = useState<string>("");
   const [customerName, setCustomerName] = useState<string>("");
@@ -253,16 +251,6 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
       assignee: "담당 배정 대기",
       memo: `온라인 견적신청 폼 자동 접수 (${customerName.trim()}, ${selectedProvince} ${selectedDistrict}, ${pyeong}${areaUnit})`,
     };
-
-    // Save to localStorage for admin persistence
-    try {
-      const savedInquiries = localStorage.getItem("homebalance_inquiries");
-      const currentList: InquiryItem[] = savedInquiries ? JSON.parse(savedInquiries) : [];
-      localStorage.setItem("homebalance_inquiries", JSON.stringify([newInquiry, ...currentList]));
-    } catch (_) {}
-
-    // Dispatch global custom event for real-time reactivity
-    window.dispatchEvent(new CustomEvent("inquiry_submitted", { detail: newInquiry }));
 
     if (onInquirySubmitted) {
       onInquirySubmitted(newInquiry);
@@ -769,27 +757,14 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
               )}
             </div>
 
-            <div className="pt-2 flex flex-col sm:flex-row gap-2.5">
+            <div className="pt-2">
               <button
                 type="button"
                 onClick={handleResetForm}
-                className="flex-1 py-3 bg-[#1b589f] text-white font-bold rounded-sm text-sm hover:bg-[#164883] transition-colors cursor-pointer shadow-xs text-center"
+                className="w-full py-3 bg-[#1b589f] text-white font-bold rounded-sm text-sm hover:bg-[#164883] transition-colors cursor-pointer shadow-xs text-center"
               >
                 확인
               </button>
-              {onNavigateToAdmin && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    handleResetForm();
-                    onNavigateToAdmin();
-                  }}
-                  className="px-4 py-3 bg-sky-50 hover:bg-sky-100 text-[#1b589f] font-bold rounded-sm text-sm transition-colors cursor-pointer border border-sky-200 flex items-center justify-center gap-1.5 whitespace-nowrap shadow-xs"
-                >
-                  <span>관리자 페이지 확인</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </button>
-              )}
             </div>
           </div>
         </div>

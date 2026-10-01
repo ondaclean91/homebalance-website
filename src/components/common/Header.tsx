@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Menu, X, Phone, ShieldCheck } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 import { SITE_CONFIG, PHONE_NUMBER, PHONE_TEL_LINK } from "../../config/siteConfig";
 import { PageId } from "../../types";
 
@@ -208,25 +208,6 @@ export const Header: React.FC<HeaderProps> = ({
                 <Phone className={`w-3.5 h-3.5 group-hover:scale-110 transition-transform ${isLightMode ? "text-white" : "text-[#1b589f]"}`} />
                 <span>전화 상담</span>
               </a>
-
-              {/* Admin Portal Gateway */}
-              <button
-                id="header-admin-btn"
-                onClick={() => handleNavClick("admin")}
-                className={`text-xs px-2.5 py-1.5 rounded border transition-colors cursor-pointer flex items-center gap-1 ${
-                  currentPage === "admin"
-                    ? isLightMode
-                      ? "border-[#1b589f] bg-[#1b589f] text-white font-bold"
-                      : "border-white bg-white text-[#1b589f] font-bold"
-                    : isLightMode
-                      ? "border-slate-300 text-slate-700 hover:bg-slate-100 bg-slate-50"
-                      : "border-white/30 text-white hover:bg-white/15 bg-white/10"
-                }`}
-                title="관리자 페이지로 이동 (/admin)"
-              >
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span className="font-medium">관리자</span>
-              </button>
             </div>
 
             {/* Mobile Menu Trigger */}
@@ -360,19 +341,6 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   자주 묻는 질문
                 </button>
-                <div className="pt-2">
-                  <button
-                    onClick={() => handleNavClick("admin")}
-                    className={`w-full text-left px-3 py-2 rounded-sm text-xs font-mono flex items-center gap-1.5 ${
-                      currentPage === "admin"
-                        ? "bg-white text-[#1b589f] font-bold"
-                        : "text-blue-200 hover:bg-white/10"
-                    }`}
-                  >
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    <span>관리자 콘솔 (/admin)</span>
-                  </button>
-                </div>
               </nav>
             </div>
 

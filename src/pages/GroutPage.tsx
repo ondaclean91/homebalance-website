@@ -100,32 +100,44 @@ export const GroutPage: React.FC<GroutPageProps> = ({
       {/* 02 시공 과정 */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-14 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="mb-14 text-center"
+          >
             <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center leading-relaxed">
               간단히 보는 줄눈 시공 프로세스
             </h2>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-5 relative">
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-5 relative"
+          >
             {GROUT_SERVICE.processSteps.map((step, idx) => (
               <motion.div
                 key={step.step}
-                initial={{ opacity: 0, x: -28 }}
+                initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, delay: idx * 0.12, ease: "easeOut" }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.15 + 0.3 }}
                 className="relative flex flex-col justify-between"
               >
                 <div className="p-3 bg-[#f0f6fc] flex flex-col justify-start h-full">
-                  <div className="w-full aspect-square overflow-hidden mb-3 bg-[#f0f6fc] flex items-center justify-center p-1">
+                  <div className="w-full aspect-square sm:aspect-square overflow-hidden mb-3 bg-[#f0f6fc] flex items-center justify-center p-1">
                     <img
                       src={`/jn-${idx + 1}.webp`}
                       alt={`줄눈 시공 단계 ${step.step} - ${step.title}`}
-                      className="w-full h-full object-contain"
+                      className="w-72 sm:w-full h-72 sm:h-full object-contain"
                       loading="lazy"
                     />
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 leading-snug">{step.title}</h3>
+                  <h3 className="text-base font-bold text-slate-900 leading-snug text-center sm:text-left">{step.title}</h3>
                 </div>
 
                 {/* Arrow between cards */}
@@ -155,26 +167,32 @@ export const GroutPage: React.FC<GroutPageProps> = ({
                 )}
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* 03 주요 시공 공간 */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
-        <motion.div
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
-        >
-          <div className="text-center mb-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="text-center mb-14"
+          >
             <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center">
               어느 공간에 하나요?
             </h2>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
             {GROUT_SERVICE.spaces.map((space, idx) => (
               <div
                 key={space.name}
@@ -195,26 +213,33 @@ export const GroutPage: React.FC<GroutPageProps> = ({
                 </div>
               </div>
             ))}
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </section>
 
 
 
       {/* 06 Before / After */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
-        <motion.div
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
-        >
-          <div className="mb-12 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="mb-12 text-center"
+          >
             <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
               어떤 차이가 있을까요?
             </h2>
-          </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+          >
 
           {/* Top Case Tab Buttons */}
           <div className="flex justify-center items-center gap-3 sm:gap-4 mb-10">
@@ -299,44 +324,58 @@ export const GroutPage: React.FC<GroutPageProps> = ({
             </div>
           </div>
         </motion.div>
-      </section>
+      </div>
+    </section>
 
       {/* 05 줄눈 컬러 샘플 */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="text-center mb-14"
+          >
             <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
               줄눈 색상은 어떤게 좋을까요?
             </h2>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 sm:gap-6">
-            {[ 
-              { name: "스노우 화이트", hex: "#FFFAFA", bg: "bg-[#FFFAFA]", darkText: true },
-              { name: "화이트 실버", hex: "#E8ECEC", bg: "bg-[#E8ECEC]", darkText: true },
-              { name: "아이보리", hex: "#FFFFF0", bg: "bg-[#FFFFF0]", darkText: true },
-              { name: "다크 그레이", hex: "#A9A9A9", bg: "bg-[#A9A9A9]", darkText: false },
-              { name: "빈티지 실버", hex: "#C3B9AC", bg: "bg-[#C3B9AC]", darkText: false },
-            ].map((color) => (
-              <div key={color.name} className="relative aspect-[4/5] w-full shadow-md overflow-hidden border border-slate-100 group">
-                <div className={`absolute inset-0 ${color.bg} transition-transform duration-500 group-hover:scale-110`} />
-                <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center z-10">
-                  <span className={`block text-base sm:text-lg font-bold leading-tight ${color.darkText ? 'text-slate-900' : 'text-white'}`}>
-                    {color.name}
-                  </span>
-                  <span className={`block text-[10px] sm:text-xs font-mono mt-1.5 uppercase tracking-wider opacity-80 ${color.darkText ? 'text-slate-600' : 'text-white/90'}`}>
-                    {color.hex}
-                  </span>
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+          >
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-4 sm:gap-6">
+              {[ 
+                { name: "스노우 화이트", hex: "#FFFAFA", bg: "bg-[#FFFAFA]", darkText: true },
+                { name: "화이트 실버", hex: "#E8ECEC", bg: "bg-[#E8ECEC]", darkText: true },
+                { name: "아이보리", hex: "#FFFFF0", bg: "bg-[#FFFFF0]", darkText: true },
+                { name: "다크 그레이", hex: "#A9A9A9", bg: "bg-[#A9A9A9]", darkText: false },
+                { name: "빈티지 실버", hex: "#C3B9AC", bg: "bg-[#C3B9AC]", darkText: false },
+              ].map((color) => (
+                <div key={color.name} className="relative aspect-[4/5] w-full shadow-md overflow-hidden border border-slate-100 group">
+                  <div className={`absolute inset-0 ${color.bg} transition-transform duration-500 group-hover:scale-110`} />
+                  <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center z-10">
+                    <span className={`block text-base sm:text-lg font-bold leading-tight ${color.darkText ? 'text-slate-900' : 'text-white'}`}>
+                      {color.name}
+                    </span>
+                    <span className={`block text-[10px] sm:text-xs font-mono mt-1.5 uppercase tracking-wider opacity-80 ${color.darkText ? 'text-slate-600' : 'text-white/90'}`}>
+                      {color.hex}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
 
-          <div className="mt-10 text-center">
-            <p className="text-sm sm:text-base text-slate-500 font-medium">
-              · 샘플 외 여러 색상이 있으니 상담을 통해 결정하세요.
-            </p>
-          </div>
+            <div className="mt-10 text-center">
+              <p className="text-sm sm:text-base text-slate-500 font-medium">
+                · 샘플 외 여러 색상이 있으니 상담을 통해 결정하세요.
+              </p>
+            </div>
+          </motion.div>
         </div>
       </section>
 
@@ -380,23 +419,26 @@ export const GroutPage: React.FC<GroutPageProps> = ({
 
       {/* 09 FAQ - 줄눈시공 핵심 질문 */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
-        <motion.div
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"
-        >
-          <div className="text-center mb-12">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="text-center mb-12"
+          >
             <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center">
               줄눈시공 핵심 질문
             </h2>
-            <p className="mt-3 text-slate-600 text-sm sm:text-base">
-              줄눈시공 전 고객님들께서 가장 자주 문의하시는 핵심 사항을 확인해 보세요.
-            </p>
-          </div>
+          </motion.div>
 
-          <div className="space-y-3">
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+            className="space-y-3"
+          >
             {GROUT_PAGE_FAQS.map((faq) => {
               const isOpen = faqOpenId === faq.id;
               return (
@@ -426,8 +468,8 @@ export const GroutPage: React.FC<GroutPageProps> = ({
                 </div>
               );
             })}
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </section>
 
       {/* 10 전화 상담 CTA */}

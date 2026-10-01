@@ -45,9 +45,9 @@ export const HeroSection: React.FC = () => {
                 initial={{ opacity: 0, y: 25 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.35 }}
-                className="text-blue-100 mt-2"
+                className="text-blue-100 mt-2 ml-10"
               >
-                생활의 균형까지
+                생활<span className="relative inline-block">의 균형까지<motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.8, delay: 1 }} className="absolute bottom-1.5 left-0 w-full h-[6px] sm:h-[10px] bg-blue-400/40 -z-10 origin-left" /></span>
               </motion.div>
             </h1>
           </div>

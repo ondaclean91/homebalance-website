@@ -78,5 +78,4 @@ export type PageId =
   | 'grout'
   | 'elastic-coat'
   | 'reviews'
-  | 'faq'
-  | 'admin';
+  | 'faq';
