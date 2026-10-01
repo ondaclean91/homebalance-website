@@ -63,16 +63,46 @@ export const HomeReviewSection: React.FC<HomeReviewSectionProps> = ({
               className="w-[260px] sm:w-[300px] shrink-0 bg-white/95 backdrop-blur-xs border border-white/90 rounded-sm p-3.5 sm:p-4 flex flex-col justify-between hover:border-[#1b589f]/60 hover:shadow-md transition-all duration-200 group text-slate-900 shadow-sm hover-card-lift"
             >
               <div>
-                {/* Image Placeholder */}
-                <div className="mb-2.5 p-1 bg-[#f8fbfe] border border-sky-200/70 rounded-xs hover-image-zoom">
-                  <ImagePlaceholder
-                    label="후기 대표 이미지"
-                    subLabel={`review-${review.id}-thumbnail.jpg`}
-                    className="review-image"
-                    aspectRatio="aspect-16/10"
-                    minHeight="min-h-[90px]"
-                    dark={false}
-                  />
+                {/* Image Placeholder / Real Image */}
+                <div className="mb-2.5 bg-slate-100 rounded-none overflow-hidden hover-image-zoom">
+                  {review.serviceType === "입주청소" ? (
+                    (() => {
+                      const moveInReviews = INITIAL_REVIEWS.filter(r => r.serviceType === "입주청소" && r.isVisible);
+                      const baseId = review.id.includes('-') && review.id.split('-').length > 3 ? review.id.split('-').slice(0, 3).join('-') : review.id;
+                      const idx = moveInReviews.findIndex(r => r.id === baseId || r.id === review.id);
+                      const imgNum = idx >= 0 && idx < 10 ? idx + 1 : 1;
+                      return (
+                        <img
+                          src={`/ij-${imgNum}.webp`}
+                          alt={review.title}
+                          className="w-full h-[150px] object-cover rounded-none"
+                        />
+                      );
+                    })()
+                  ) : review.serviceType === "거주청소" ? (
+                    (() => {
+                      const livingReviews = INITIAL_REVIEWS.filter(r => r.serviceType === "거주청소" && r.isVisible);
+                      const baseId = review.id.includes('-') && review.id.split('-').length > 3 ? review.id.split('-').slice(0, 3).join('-') : review.id;
+                      const idx = livingReviews.findIndex(r => r.id === baseId || r.id === review.id);
+                      const imgNum = idx >= 0 && idx < 6 ? idx + 1 : 1;
+                      return (
+                        <img
+                          src={`/gj-${imgNum}.webp`}
+                          alt={review.title}
+                          className="w-full h-[150px] object-cover rounded-none"
+                        />
+                      );
+                    })()
+                  ) : (
+                    <ImagePlaceholder
+                      label="후기 대표 이미지"
+                      subLabel={`review-${review.id}-thumbnail.jpg`}
+                      className="review-image"
+                      aspectRatio="aspect-16/10"
+                      minHeight="min-h-[150px]"
+                      dark={false}
+                    />
+                  )}
                 </div>
 
                 {/* Tags: Region & Service Type */}

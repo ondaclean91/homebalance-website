@@ -47,11 +47,8 @@ export const StatsSection: React.FC = () => {
     <section
       id="home-stats-section"
       ref={ref}
-      className="py-16 bg-[#f0f6fc] text-slate-900 relative overflow-hidden"
+      className="py-24 bg-[#f0f6fc] text-slate-900 overflow-hidden"
     >
-      {/* Background glow & pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(27,88,159,0.06)_0%,transparent_60%)] pointer-events-none" />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 text-center">
           {stats.map((stat, index) => (

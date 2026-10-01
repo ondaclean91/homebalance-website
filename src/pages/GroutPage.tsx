@@ -101,8 +101,8 @@ export const GroutPage: React.FC<GroutPageProps> = ({
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-14 text-center">
-            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center">
-              줄눈 시공 정밀 프로세스
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center leading-relaxed">
+              간단히 보는 줄눈 시공 프로세스
             </h2>
           </div>
 
@@ -161,10 +161,16 @@ export const GroutPage: React.FC<GroutPageProps> = ({
 
       {/* 03 주요 시공 공간 */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        >
           <div className="text-center mb-14">
             <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center">
-              주요 시공 공간
+              어느 공간에 하나요?
             </h2>
           </div>
 
@@ -182,7 +188,7 @@ export const GroutPage: React.FC<GroutPageProps> = ({
                     loading="lazy"
                   />
                 </div>
-                <div className="p-5">
+                <div className="p-5 text-center">
                   <h3 className="text-base font-bold text-slate-900">
                     {space.name}
                   </h3>
@@ -190,17 +196,23 @@ export const GroutPage: React.FC<GroutPageProps> = ({
               </div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </section>
 
 
 
       {/* 06 Before / After */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        >
           <div className="mb-12 text-center">
             <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
-              줄눈 시공 전후 비교
+              어떤 차이가 있을까요?
             </h2>
           </div>
 
@@ -286,12 +298,57 @@ export const GroutPage: React.FC<GroutPageProps> = ({
               </div>
             </div>
           </div>
+        </motion.div>
+      </section>
+
+      {/* 05 줄눈 컬러 샘플 */}
+      <section className="py-24 bg-[#f0f6fc] text-slate-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+              줄눈 색상은 어떤게 좋을까요?
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 sm:gap-6">
+            {[ 
+              { name: "스노우 화이트", hex: "#FFFAFA", bg: "bg-[#FFFAFA]", darkText: true },
+              { name: "화이트 실버", hex: "#E8ECEC", bg: "bg-[#E8ECEC]", darkText: true },
+              { name: "아이보리", hex: "#FFFFF0", bg: "bg-[#FFFFF0]", darkText: true },
+              { name: "다크 그레이", hex: "#A9A9A9", bg: "bg-[#A9A9A9]", darkText: false },
+              { name: "빈티지 실버", hex: "#C3B9AC", bg: "bg-[#C3B9AC]", darkText: false },
+            ].map((color) => (
+              <div key={color.name} className="relative aspect-[4/5] w-full shadow-md overflow-hidden border border-slate-100 group">
+                <div className={`absolute inset-0 ${color.bg} transition-transform duration-500 group-hover:scale-110`} />
+                <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center z-10">
+                  <span className={`block text-base sm:text-lg font-bold leading-tight ${color.darkText ? 'text-slate-900' : 'text-white'}`}>
+                    {color.name}
+                  </span>
+                  <span className={`block text-[10px] sm:text-xs font-mono mt-1.5 uppercase tracking-wider opacity-80 ${color.darkText ? 'text-slate-600' : 'text-white/90'}`}>
+                    {color.hex}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 text-center">
+            <p className="text-sm sm:text-base text-slate-500 font-medium">
+              · 샘플 외 여러 색상이 있으니 상담을 통해 결정하세요.
+            </p>
+          </div>
         </div>
       </section>
 
       {/* 06-2 도급업자배상책임보험 안심 보증 */}
       <section className="py-16 sm:py-20 bg-[#f0f6fc] text-slate-900 relative overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"
+        >
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-center">
             {/* Left: Insurance Certificate Plaque Image */}
             <div className="md:col-span-5 flex justify-center items-center">
@@ -316,14 +373,20 @@ export const GroutPage: React.FC<GroutPageProps> = ({
               </p>
             </div>
           </div>
-        </div>
+        </motion.div>
       </section>
 
 
 
       {/* 09 FAQ - 줄눈시공 핵심 질문 */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"
+        >
           <div className="text-center mb-12">
             <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center">
               줄눈시공 핵심 질문
@@ -364,13 +427,20 @@ export const GroutPage: React.FC<GroutPageProps> = ({
               );
             })}
           </div>
-        </div>
+        </motion.div>
       </section>
 
       {/* 10 전화 상담 CTA */}
       <section className="py-20 bg-[#f0f6fc] text-slate-900 text-center">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6"><h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-            줄눈 시공 공간 및 컬러 선택, 유선으로 상담받으세요
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6"
+        >
+          <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+            줄눈 시공 상담 안내
           </h2>
           <p className="text-sm text-slate-700 font-medium">
             시공 구역(욕실, 현관, 베란다)에 따른 정확한 견적을 안내해 드립니다.
@@ -382,7 +452,7 @@ export const GroutPage: React.FC<GroutPageProps> = ({
               variant="primary"
             />
           </div>
-        </div>
+        </motion.div>
       </section>
     </main>
   );

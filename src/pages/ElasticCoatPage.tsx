@@ -6,7 +6,7 @@ import { ELASTIC_COAT_SERVICE } from "../data/services";
 import { INITIAL_REVIEWS } from "../data/reviews";
 import { FAQ_DATA } from "../data/faq";
 import { PageId, ReviewItem } from "../types";
-import { ChevronDown, Shield, Wind, Sparkles } from "lucide-react";
+import { ChevronDown, Shield, Wind, Sparkles, ArrowRight } from "lucide-react";
 
 interface ElasticCoatPageProps {
   onNavigate: (page: PageId) => void;
@@ -85,7 +85,7 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
       {/* 03 탄성코트가 필요한 이유 */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-14"><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+          <div className="mb-14 text-center"><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center">
               탄성코트 시공이 필요한 4가지 이유
             </h2>
           </div>
@@ -114,14 +114,10 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
       {/* 04 시공 가능 공간 */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14">
-            <div><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+          <div className="mb-14 text-center">
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
                 주요 시공 공간
               </h2>
-            </div>
-            <p className="text-xs text-slate-500 font-mono">
-              BALCONY & LAUNDRY ROOM COATING
-            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -155,25 +151,42 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
       {/* 05 시공 과정 */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-14"><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
-              탄성코트 정밀 뿜칠 공정
+          <div className="mb-14 text-center"><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center">
+              탄성코트 정밀 공정 프로세스
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-            {ELASTIC_COAT_SERVICE.processSteps.map((step) => (
-              <div
-                key={step.step}
-                className="p-6 bg-[#f8fbfe] border border-sky-200/70 rounded-sm space-y-3 text-slate-900 shadow-xs"
-              >
-                <span className="text-2xl font-mono font-bold text-[#1b589f]">
-                  {step.step}
-                </span>
-                <h3 className="text-base font-bold text-slate-900">{step.title}</h3>
-                <p className="text-xs text-slate-700 font-medium leading-relaxed">
-                  {step.desc}
-                </p>
-              </div>
+          <div className="flex flex-row gap-6 justify-center">
+            {ELASTIC_COAT_SERVICE.processSteps.map((step, idx) => (
+              <React.Fragment key={step.step}>
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: idx * 0.15 }}
+                  className="flex-1 space-y-2 text-center max-w-[150px]"
+                >
+                  <div className="w-full">
+                    <img
+                      src={`/tsc-${idx + 1}.webp`}
+                      alt={step.title}
+                      className="w-full h-auto object-cover"
+                    />
+                  </div>
+                  <h3 className="text-sm font-bold text-slate-900">{step.title}</h3>
+                </motion.div>
+                {idx < ELASTIC_COAT_SERVICE.processSteps.length - 1 && (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: idx * 0.15 + 0.1 }}
+                    className="flex items-center justify-center pt-2"
+                  >
+                    <ArrowRight className="w-4 h-4 text-[#1b589f] stroke-[2.5]" />
+                  </motion.div>
+                )}
+              </React.Fragment>
             ))}
           </div>
         </div>
@@ -182,13 +195,13 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
       {/* 06 Before / After */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-14"><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+          <div className="mb-14 text-center"><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center">
               발코니 곰팡이 개선 전후 비교
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="p-6 bg-white border border-sky-200/70 rounded-sm space-y-4 text-slate-900 shadow-xs">
+          <div className="grid grid-cols-1 gap-8">
+            <div className="p-6 bg-white border border-sky-200/70 rounded-sm space-y-4 text-slate-900 shadow-xs max-w-xl mx-auto">
               <h3 className="text-base font-bold text-slate-900">
                 CASE 01 : 북향 세탁실 결로 곰팡이 박멸 및 에어로겔 도포
               </h3>
@@ -214,63 +227,6 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
                 들뜬 기존 페인트를 스크래핑하고 항균 퍼티로 기초를 잡은 후 균일 분사하여 쾌적한 세탁실을 조성했습니다.
               </p>
             </div>
-
-            <div className="p-6 bg-white border border-sky-200/70 rounded-sm space-y-4 text-slate-900 shadow-xs">
-              <h3 className="text-base font-bold text-slate-900">
-                CASE 02 : 신축 발코니 바이오세라믹 뿜칠 마감
-              </h3>
-              <div className="grid grid-cols-2 gap-3">
-                <ImagePlaceholder
-                  label="발코니 Before 이미지"
-                  subLabel="elastic-balcony-before.jpg"
-                  className="elastic-before-image"
-                  aspectRatio="aspect-4/3"
-                  minHeight="min-h-[140px]"
-                  dark={false}
-                />
-                <ImagePlaceholder
-                  label="발코니 After 이미지"
-                  subLabel="elastic-balcony-after.jpg"
-                  className="elastic-after-image"
-                  aspectRatio="aspect-4/3"
-                  minHeight="min-h-[140px]"
-                  dark={false}
-                />
-              </div>
-              <p className="text-xs text-slate-700 font-medium">
-                밋밋했던 시멘트 벽체를 천연 진주펄이 은은하게 감도는 고급 대리석 느낌으로 업그레이드했습니다.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 07 탄성코트 특징: 도료 등급 */}
-      <section className="py-24 bg-[#f0f6fc] text-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-14"><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
-              도료 등급 및 성분 특성
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {ELASTIC_COAT_SERVICE.paints.map((p, idx) => (
-              <div
-                key={idx}
-                className="bg-[#f8fbfe] p-8 border border-sky-200/70 rounded-sm space-y-4 text-slate-900 shadow-xs"
-              >
-                <span className="text-xs font-mono font-bold px-2 py-0.5 bg-sky-100 text-[#1b589f] rounded-xs">
-                  GRADE 0{idx + 1}
-                </span>
-                <h3 className="text-xl font-bold text-slate-900">{p.name}</h3>
-                <p className="text-sm text-slate-700 font-medium leading-relaxed">
-                  {p.desc}
-                </p>
-                <div className="pt-2 text-xs text-[#1b589f] font-medium">
-                  * 유해 중금속 미검출 인증 도료
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -278,29 +234,7 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
       {/* 08 관련 후기 & 09 FAQ */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            <div><h3 className="text-2xl font-bold text-slate-900 mb-6">
-                탄성코트 고객 후기
-              </h3>
-              {elasticReviews.slice(0, 1).map((rev) => (
-                <div
-                  key={rev.id}
-                  onClick={() => onSelectReview(rev)}
-                  className="p-6 bg-white border border-sky-200/70 rounded-sm hover:border-sky-300 hover:shadow-md transition-all cursor-pointer space-y-3 text-slate-900 shadow-xs"
-                >
-                  <span className="text-xs px-2 py-0.5 rounded bg-sky-100 text-[#1b589f] font-bold">
-                    {rev.region} · {rev.dwellingType}
-                  </span>
-                  <h4 className="text-base font-bold text-slate-900">
-                    "{rev.title}"
-                  </h4>
-                  <p className="text-xs text-slate-700 font-medium leading-relaxed">
-                    {rev.content}
-                  </p>
-                </div>
-              ))}
-            </div>
-
+          <div className="grid grid-cols-1 lg:grid-cols-1 gap-12">
             <div><h3 className="text-2xl font-bold text-slate-900 mb-6">
                 탄성코트 핵심 질문
               </h3>

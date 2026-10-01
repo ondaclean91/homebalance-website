@@ -107,16 +107,83 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({
                 onClick={() => onSelectReview(review)}
                 className="bg-white border border-slate-200/80 rounded-xl p-5 hover:border-sky-300 hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col sm:flex-row items-start sm:items-center gap-5 group text-slate-900 shadow-xs"
               >
-                {/* Thumbnail Image Placeholder */}
-                <div className="w-full sm:w-32 h-28 shrink-0 bg-slate-100 rounded-lg overflow-hidden border border-slate-200">
-                  <ImagePlaceholder
-                    label="후기 사진"
-                    subLabel={`review-${review.id}.jpg`}
-                    className="w-full h-full object-cover"
-                    aspectRatio="aspect-square"
-                    minHeight="h-full"
-                    dark={false}
-                  />
+                {/* Thumbnail Image Placeholder / Real Image */}
+                <div className="w-full sm:w-40 h-32 shrink-0 bg-slate-100 rounded-none overflow-hidden border border-slate-200">
+                  {review.serviceType === "입주청소" ? (
+                    (() => {
+                      const moveInReviews = reviews.filter(r => r.serviceType === "입주청소" && r.isVisible);
+                      const idx = moveInReviews.findIndex(r => r.id === review.id);
+                      const imgNum = idx >= 0 && idx < 10 ? idx + 1 : 1;
+                      return (
+                        <img
+                          src={`/ij-${imgNum}.webp`}
+                          alt={review.title}
+                          className="w-full h-full object-cover rounded-none"
+                        />
+                      );
+                    })()
+                  ) : review.serviceType === "이사청소" ? (
+                    (() => {
+                      const moveOutReviews = reviews.filter(r => r.serviceType === "이사청소" && r.isVisible);
+                      const idx = moveOutReviews.findIndex(r => r.id === review.id);
+                      const imgNum = idx >= 0 && idx < 8 ? idx + 1 : 1;
+                      return (
+                        <img
+                          src={`/is-${imgNum}.webp`}
+                          alt={review.title}
+                          className="w-full h-full object-cover rounded-none"
+                        />
+                      );
+                    })()
+                  ) : review.serviceType === "거주청소" ? (
+                    (() => {
+                      const livingReviews = reviews.filter(r => r.serviceType === "거주청소" && r.isVisible);
+                      const idx = livingReviews.findIndex(r => r.id === review.id);
+                      const imgNum = idx >= 0 && idx < 6 ? idx + 1 : 1;
+                      return (
+                        <img
+                          src={`/gj-${imgNum}.webp`}
+                          alt={review.title}
+                          className="w-full h-full object-cover rounded-none"
+                        />
+                      );
+                    })()
+                  ) : review.serviceType === "줄눈시공" ? (
+                    (() => {
+                      const groutReviews = reviews.filter(r => r.serviceType === "줄눈시공" && r.isVisible);
+                      const idx = groutReviews.findIndex(r => r.id === review.id);
+                      const imgNum = idx >= 0 && idx < 3 ? idx + 1 : 1;
+                      return (
+                        <img
+                          src={`/jns-${imgNum}.webp`}
+                          alt={review.title}
+                          className="w-full h-full object-cover rounded-none"
+                        />
+                      );
+                    })()
+                  ) : review.serviceType === "탄성코트" ? (
+                    (() => {
+                      const elasticReviews = reviews.filter(r => r.serviceType === "탄성코트" && r.isVisible);
+                      const idx = elasticReviews.findIndex(r => r.id === review.id);
+                      const imgNum = idx >= 0 && idx < 3 ? idx + 1 : 1;
+                      return (
+                        <img
+                          src={`/ts-${imgNum}.webp`}
+                          alt={review.title}
+                          className="w-full h-full object-cover rounded-none"
+                        />
+                      );
+                    })()
+                  ) : (
+                    <ImagePlaceholder
+                      label="후기 사진"
+                      subLabel={`review-${review.id}.jpg`}
+                      className="w-full h-full object-cover"
+                      aspectRatio="aspect-square"
+                      minHeight="h-full"
+                      dark={false}
+                    />
+                  )}
                 </div>
 
                 {/* Right Content */}
@@ -199,11 +266,78 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({
                 현장 시공 사진
               </span>
               <div>
-                <img
-                  src="/gj-1.webp"
-                  alt="현장 시공 사진"
-                  className="w-full h-auto object-cover rounded-none"
-                />
+                {selectedReview.serviceType === "입주청소" ? (
+                  (() => {
+                    const moveInReviews = reviews.filter(r => r.serviceType === "입주청소" && r.isVisible);
+                    const idx = moveInReviews.findIndex(r => r.id === selectedReview.id);
+                    const imgNum = idx >= 0 && idx < 10 ? idx + 1 : 1;
+                    return (
+                      <img
+                        src={`/ij-${imgNum}.webp`}
+                        alt={selectedReview.title}
+                        className="w-full h-80 object-cover rounded-none"
+                      />
+                    );
+                  })()
+                ) : selectedReview.serviceType === "이사청소" ? (
+                  (() => {
+                    const moveOutReviews = reviews.filter(r => r.serviceType === "이사청소" && r.isVisible);
+                    const idx = moveOutReviews.findIndex(r => r.id === selectedReview.id);
+                    const imgNum = idx >= 0 && idx < 8 ? idx + 1 : 1;
+                    return (
+                      <img
+                        src={`/is-${imgNum}.webp`}
+                        alt={selectedReview.title}
+                        className="w-full h-80 object-cover rounded-none"
+                      />
+                    );
+                  })()
+                ) : selectedReview.serviceType === "거주청소" ? (
+                  (() => {
+                    const livingReviews = reviews.filter(r => r.serviceType === "거주청소" && r.isVisible);
+                    const idx = livingReviews.findIndex(r => r.id === selectedReview.id);
+                    const imgNum = idx >= 0 && idx < 6 ? idx + 1 : 1;
+                    return (
+                      <img
+                        src={`/gj-${imgNum}.webp`}
+                        alt={selectedReview.title}
+                        className="w-full h-80 object-cover rounded-none"
+                      />
+                    );
+                  })()
+                ) : selectedReview.serviceType === "줄눈시공" ? (
+                  (() => {
+                    const groutReviews = reviews.filter(r => r.serviceType === "줄눈시공" && r.isVisible);
+                    const idx = groutReviews.findIndex(r => r.id === selectedReview.id);
+                    const imgNum = idx >= 0 && idx < 3 ? idx + 1 : 1;
+                    return (
+                      <img
+                        src={`/jns-${imgNum}.webp`}
+                        alt={selectedReview.title}
+                        className="w-full h-80 object-cover rounded-none"
+                      />
+                    );
+                  })()
+                ) : selectedReview.serviceType === "탄성코트" ? (
+                  (() => {
+                    const elasticReviews = reviews.filter(r => r.serviceType === "탄성코트" && r.isVisible);
+                    const idx = elasticReviews.findIndex(r => r.id === selectedReview.id);
+                    const imgNum = idx >= 0 && idx < 3 ? idx + 1 : 1;
+                    return (
+                      <img
+                        src={`/ts-${imgNum}.webp`}
+                        alt={selectedReview.title}
+                        className="w-full h-80 object-cover rounded-none"
+                      />
+                    );
+                  })()
+                ) : (
+                  <img
+                    src="/gj-1.webp"
+                    alt="현장 시공 사진"
+                    className="w-full h-80 object-cover rounded-none"
+                  />
+                )}
               </div>
             </div>
 
