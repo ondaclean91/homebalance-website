@@ -58,7 +58,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({
 
       {/* Filter Tabs */}
       <section className="border-b border-sky-200/80 bg-[#f0f6fc]/95 sticky top-16 z-20 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div className="w-full px-4 sm:px-10 lg:px-16 py-4">
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
             {categories.map((c) => {
               const count =
@@ -94,7 +94,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({
 
       {/* Review Card List */}
       <section className="py-16 bg-[#f0f6fc]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-10 lg:px-16">
           <div className="flex items-center justify-between mb-8 pb-3 border-b border-sky-200/70 text-xs font-mono text-slate-500">
             <span>총 {filteredReviews.length}건의 실제 시공 후기</span>
             <span>SORT: LATEST REGISTERED</span>

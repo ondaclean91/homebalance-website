@@ -52,7 +52,7 @@ export const ProcessSection: React.FC = () => {
       id="home-process-section"
       className="py-24 bg-[#f0f6fc] text-slate-900 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-10 lg:px-16">
         {/* Header */}
         <div className="mb-12 text-center">
           <div>

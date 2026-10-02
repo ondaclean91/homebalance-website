@@ -33,7 +33,7 @@ export const HomeReviewSection: React.FC<HomeReviewSectionProps> = ({
         <div className="absolute inset-0 bg-linear-to-b from-white/40 via-white/20 to-white/40" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 w-full px-4 sm:px-10 lg:px-16">
         {/* Section Header */}
         <div className="mb-7 text-center relative">
           <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">

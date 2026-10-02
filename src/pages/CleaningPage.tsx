@@ -482,7 +482,7 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
       {/* 공간별 맞춤 청소 케어 구조 및 입체 플랜 */}
       <section className="py-20 bg-[#f0f6fc]">
         <FadeUpOnScroll>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="w-full px-4 sm:px-10 lg:px-16">
             <div className="text-center max-w-3xl mx-auto mb-12">
               <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
                 홈밸런스 청소 범위
@@ -615,7 +615,7 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
       {/* 우리집에 필요한 청소는? 섹션 */}
       <section className="py-20 bg-[#f0f6fc] text-slate-900">
         <FadeUpOnScroll>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="w-full px-4 sm:px-10 lg:px-16">
             <div className="text-center max-w-3xl mx-auto mb-10">
               <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
                 우리집에 필요한 청소는?
@@ -758,7 +758,7 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.1 }}
-            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+            className="w-full"
           >
             <motion.div
               variants={{
@@ -863,7 +863,7 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
       {/* 07 Before / After 이미지 영역 */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <FadeUpOnScroll>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="w-full px-4 sm:px-10 lg:px-16">
             <div className="mb-14 text-center">
               <div>
                 <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center">
@@ -963,7 +963,7 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
         </div>
 
         <FadeUpOnScroll>
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="relative z-10 w-full px-4 sm:px-10 lg:px-16">
             <div className="text-center mb-8 relative">
               <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center">
                 청소 서비스 고객 후기
@@ -1019,7 +1019,7 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
       {/* 08-2 도급업자배상책임보험 안심 보증 */}
       <section className="py-16 sm:py-20 bg-[#f0f6fc] text-slate-900 relative overflow-hidden">
         <FadeUpOnScroll>
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="w-full px-4 sm:px-10 lg:px-16">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-center">
               {/* Left: Insurance Certificate Plaque Image */}
               <div className="md:col-span-5 flex justify-center items-center">
@@ -1051,7 +1051,7 @@ export const CleaningPage: React.FC<CleaningPageProps> = ({
       {/* 09 FAQ */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
         <FadeUpOnScroll>
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="w-full px-4 sm:px-10 lg:px-16">
             <div className="text-center mb-12"><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
                 청소 관련 자주 묻는 질문
               </h2>

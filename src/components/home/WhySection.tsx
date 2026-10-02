@@ -88,7 +88,7 @@ export const WhySection: React.FC = () => {
       id="home-why-section"
       className="py-24 bg-[#f0f6fc] text-slate-900 border-b border-sky-100"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-10 lg:px-16">
         {/* Title */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
           <div><h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">

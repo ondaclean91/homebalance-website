@@ -70,7 +70,7 @@ export const FaqPage: React.FC = () => {
 
       {/* Category Tabs */}
       <section className="border-b border-sky-200/80 bg-[#f0f6fc]/95 sticky top-16 z-20 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div className="w-full px-4 sm:px-10 lg:px-16 py-4">
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
             {categories.map((c) => (
               <button
@@ -91,7 +91,7 @@ export const FaqPage: React.FC = () => {
 
       {/* FAQ Accordion List */}
       <section className="py-16 bg-[#f0f6fc]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-10 lg:px-16">
           <div className="flex items-center justify-between mb-8 pb-3 border-b border-sky-200/70 text-xs font-mono text-slate-500">
             <span>총 {filteredFaqs.length}개의 질문</span>
             {searchQuery && <span>검색어: "{searchQuery}"</span>}
@@ -107,12 +107,11 @@ export const FaqPage: React.FC = () => {
                 >
                   <button
                     onClick={() => toggleAccordion(faq.id)}
-                    className="w-full text-left p-5 flex items-center justify-between gap-4 bg-[#f8fbfe] hover:bg-sky-50 transition-colors cursor-pointer"
+                    className="w-full text-left p-5 flex items-center justify-between gap-4 bg-white hover:bg-sky-50 transition-colors cursor-pointer"
+                    aria-expanded={isOpen}
                   >
-                    <div className="flex items-center gap-3">
-                      <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-xs bg-sky-100 text-[#1b589f]">
-                        {faq.categoryLabel}
-                      </span>
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-[#1b589f] font-extrabold font-mono">Q.</span>
                       <h3 className="text-sm sm:text-base font-semibold text-slate-900">
                         {faq.question}
                       </h3>
@@ -125,7 +124,7 @@ export const FaqPage: React.FC = () => {
                   </button>
 
                   {isOpen && (
-                    <div className="p-5 pt-3 bg-white border-t border-sky-100 text-xs sm:text-sm text-slate-700 font-medium leading-relaxed whitespace-pre-line animate-fadeIn">
+                    <div className="p-5 pt-3 bg-[#f8fbfe] border-t border-sky-100 text-xs sm:text-sm text-slate-700 font-medium leading-relaxed whitespace-pre-line animate-fadeIn">
                       {faq.answer}
                     </div>
                   )}

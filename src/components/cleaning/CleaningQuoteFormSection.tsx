@@ -87,10 +87,12 @@ const BALCONY_OPTIONS = [
 
 interface CleaningQuoteFormSectionProps {
   onInquirySubmitted?: (inquiry: InquiryItem) => void;
+  isModal?: boolean;
 }
 
 export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> = ({
   onInquirySubmitted,
+  isModal = false,
 }) => {
   const [serviceType, setServiceType] = useState<string>("");
   const [customerName, setCustomerName] = useState<string>("");
@@ -278,23 +280,23 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
   const todayString = new Date().toISOString().split("T")[0];
 
   return (
-    <section className="py-20 sm:py-24 bg-[#f0f6fc] text-slate-900 relative">
+    <section className={`${isModal ? "py-0" : "py-20 sm:py-24"} bg-[#f0f6fc] text-slate-900 relative`}>
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={isModal ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+        whileInView={isModal ? { opacity: 1, y: 0 } : { opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className={`w-full ${isModal ? "px-0" : "px-4 sm:px-10 lg:px-16"}`}>
           {/* Main Form Container */}
-          <div className="bg-white border border-sky-200/90 rounded-sm shadow-md p-6 sm:p-10 text-slate-900">
-            <form onSubmit={handleSubmit} className="space-y-8">
+          <div className={`max-w-4xl mx-auto bg-white border border-sky-200/90 rounded-sm ${isModal ? "shadow-none" : "shadow-md"} ${isModal ? "p-4 sm:p-6" : "p-6 sm:p-8"} text-slate-900`}>
+            <form onSubmit={handleSubmit} className={isModal ? "space-y-4" : "space-y-6"}>
               {/* 1. 서비스 선택 (라디오 탭) */}
               <div>
-                <label className="block text-sm font-bold text-slate-900 mb-3">
+                <label className={`block text-sm font-bold text-slate-900 ${isModal ? "mb-2" : "mb-3"}`}>
                   <span>서비스 선택 <span className="text-rose-500">*</span></span>
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className={`grid grid-cols-1 sm:grid-cols-3 ${isModal ? "gap-2" : "gap-3"}`}>
                   {SERVICE_TYPES.map((service) => {
                     const isSelected = serviceType === service.id;
                     return (
@@ -302,29 +304,31 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
                         type="button"
                         key={service.id}
                         onClick={() => setServiceType(service.id)}
-                        className={`p-4 rounded-sm border text-left transition-all cursor-pointer flex flex-col justify-between ${
+                        className={`${isModal ? "p-2.5" : "p-4"} rounded-sm border text-left transition-all cursor-pointer flex flex-col justify-between ${
                           isSelected
                             ? "border-[#1b589f] bg-[#f0f6fc] ring-2 ring-[#1b589f]/20 shadow-xs"
                             : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
                         }`}
                       >
-                        <div className="flex items-center justify-between mb-1">
-                          <span className={`text-base font-bold ${isSelected ? "text-[#1b589f]" : "text-slate-900"}`}>
+                        <div className="flex items-center justify-between mb-0.5">
+                          <span className={`${isModal ? "text-sm" : "text-base"} font-bold ${isSelected ? "text-[#1b589f]" : "text-slate-900"}`}>
                             {service.label}
                           </span>
                           <div
-                            className={`w-5 h-5 rounded-full flex items-center justify-center border transition-colors ${
+                            className={`w-4 h-4 rounded-full flex items-center justify-center border transition-colors ${
                               isSelected
                                 ? "bg-[#1b589f] border-[#1b589f] text-white"
                                 : "border-slate-300 bg-white"
                             }`}
                           >
-                            {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                            {isSelected && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                           </div>
                         </div>
-                        <span className="text-xs text-slate-500 font-normal">
-                          {service.desc}
-                        </span>
+                        {!isModal && (
+                          <span className="text-xs text-slate-500 font-normal">
+                            {service.desc}
+                          </span>
+                        )}
                       </button>
                     );
                   })}
@@ -332,9 +336,9 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
               </div>
 
               {/* 2. 고객 성함 & 연락처 & 희망 날짜 */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label htmlFor="quote-name" className="block text-sm font-bold text-slate-900 mb-2">
+                  <label htmlFor="quote-name" className={`block text-xs font-bold text-slate-900 ${isModal ? "mb-1.5" : "mb-2"}`}>
                     <span>고객 성함 <span className="text-rose-500">*</span></span>
                   </label>
                   <input
@@ -345,13 +349,13 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
                       setCustomerName(e.target.value);
                       if (errorMessage) setErrorMessage("");
                     }}
-                    placeholder="성함을 입력해 주세요"
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-sm text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-hidden focus:bg-white focus:border-[#1b589f] focus:ring-2 focus:ring-[#1b589f]/20 transition-all"
+                    placeholder="성함"
+                    className={`w-full ${isModal ? "px-3 py-2" : "px-4 py-3"} bg-slate-50 border border-slate-300 rounded-sm text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-hidden focus:bg-white focus:border-[#1b589f] focus:ring-2 focus:ring-[#1b589f]/20 transition-all`}
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="quote-phone" className="block text-sm font-bold text-slate-900 mb-2">
+                  <label htmlFor="quote-phone" className={`block text-xs font-bold text-slate-900 ${isModal ? "mb-1.5" : "mb-2"}`}>
                     <span>연락처 <span className="text-rose-500">*</span></span>
                   </label>
                   <input
@@ -359,14 +363,14 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
                     type="tel"
                     value={phone}
                     onChange={handlePhoneChange}
-                    placeholder="010-1234-5678"
+                    placeholder="010-0000-0000"
                     maxLength={13}
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-sm text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-hidden focus:bg-white focus:border-[#1b589f] focus:ring-2 focus:ring-[#1b589f]/20 transition-all"
+                    className={`w-full ${isModal ? "px-3 py-2" : "px-4 py-3"} bg-slate-50 border border-slate-300 rounded-sm text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-hidden focus:bg-white focus:border-[#1b589f] focus:ring-2 focus:ring-[#1b589f]/20 transition-all`}
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="quote-date" className="block text-sm font-bold text-slate-900 mb-2">
+                  <label htmlFor="quote-date" className={`block text-xs font-bold text-slate-900 ${isModal ? "mb-1.5" : "mb-2"}`}>
                     <span>희망 날짜 <span className="text-rose-500">*</span></span>
                   </label>
                   <div
@@ -376,12 +380,12 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
                     <div
                       id="quote-date"
                       onClick={() => setIsCalendarOpen((prev) => !prev)}
-                      className="w-full px-4 py-3 bg-slate-50 hover:bg-white border border-slate-300 rounded-sm text-sm font-medium text-slate-900 focus-within:bg-white focus-within:border-[#1b589f] focus-within:ring-2 focus-within:ring-[#1b589f]/20 transition-all cursor-pointer select-none flex items-center justify-between"
+                      className={`w-full ${isModal ? "px-3 py-2" : "px-4 py-3"} bg-slate-50 hover:bg-white border border-slate-300 rounded-sm text-sm font-medium text-slate-900 focus-within:bg-white focus-within:border-[#1b589f] focus-within:ring-2 focus-within:ring-[#1b589f]/20 transition-all cursor-pointer select-none flex items-center justify-between`}
                     >
                       <span className={preferredDate ? "text-slate-900 font-semibold" : "text-slate-400 font-normal"}>
-                        {preferredDate || "희망 날짜를 선택해 주세요"}
+                        {preferredDate || "날짜 선택"}
                       </span>
-                      <Calendar className="w-4 h-4 text-slate-500 pointer-events-none" />
+                      <Calendar className="w-3.5 h-3.5 text-slate-500 pointer-events-none" />
                     </div>
 
                     {/* Custom Calendar Dropdown Popup */}
@@ -463,16 +467,16 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
               </div>
 
               {/* 3. 지역 & 시/군/구 동적 선택 */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className={`grid grid-cols-1 sm:grid-cols-2 ${isModal ? "gap-3" : "gap-4"}`}>
                 <div>
-                  <label htmlFor="quote-province" className="block text-sm font-bold text-slate-900 mb-2">
+                  <label htmlFor="quote-province" className={`block text-xs font-bold text-slate-900 ${isModal ? "mb-1.5" : "mb-2"}`}>
                     <span>지역 (전국 시/도) <span className="text-rose-500">*</span></span>
                   </label>
                   <select
                     id="quote-province"
                     value={selectedProvince}
                     onChange={handleProvinceChange}
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-sm text-sm font-medium text-slate-900 focus:outline-hidden focus:bg-white focus:border-[#1b589f] focus:ring-2 focus:ring-[#1b589f]/20 transition-all cursor-pointer"
+                    className={`w-full ${isModal ? "px-3 py-2" : "px-4 py-3"} bg-slate-50 border border-slate-300 rounded-sm text-sm font-medium text-slate-900 focus:outline-hidden focus:bg-white focus:border-[#1b589f] focus:ring-2 focus:ring-[#1b589f]/20 transition-all cursor-pointer`}
                   >
                     <option value="">시/도를 선택해 주세요</option>
                     {Object.keys(KOREA_REGIONS).map((prov) => (
@@ -484,7 +488,7 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
                 </div>
 
                 <div>
-                  <label htmlFor="quote-district" className="block text-sm font-bold text-slate-900 mb-2">
+                  <label htmlFor="quote-district" className={`block text-xs font-bold text-slate-900 ${isModal ? "mb-1.5" : "mb-2"}`}>
                     <span>시/군/구 <span className="text-rose-500">*</span></span>
                   </label>
                   <select
@@ -495,14 +499,14 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
                       setSelectedDistrict(e.target.value);
                       if (errorMessage) setErrorMessage("");
                     }}
-                    className={`w-full px-4 py-3 rounded-sm text-sm font-medium border transition-all ${
+                    className={`w-full ${isModal ? "px-3 py-2" : "px-4 py-3"} rounded-sm text-sm font-medium border transition-all ${
                       selectedProvince
                         ? "bg-slate-50 border-slate-300 text-slate-900 focus:outline-hidden focus:bg-white focus:border-[#1b589f] focus:ring-2 focus:ring-[#1b589f]/20 cursor-pointer"
                         : "bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed"
                     }`}
                   >
                     <option value="">
-                      {selectedProvince ? "시/군/구를 선택해 주세요" : "지역(시/도)을 먼저 선택해 주세요"}
+                      {selectedProvince ? "시/군/구를 선택해 주세요" : "지역(시/도) 선택 필요"}
                     </option>
                     {selectedProvince &&
                       KOREA_REGIONS[selectedProvince]?.map((district) => (
@@ -515,13 +519,13 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
               </div>
 
               {/* 4. 공급 평수/면적 & 베란다 개수 */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className={`grid grid-cols-1 sm:grid-cols-2 ${isModal ? "gap-3" : "gap-4"}`}>
                 <div>
-                  <label htmlFor="quote-pyeong" className="block text-sm font-bold text-slate-900 mb-2">
+                  <label htmlFor="quote-pyeong" className={`block text-xs font-bold text-slate-900 ${isModal ? "mb-1.5" : "mb-2"}`}>
                     <span>공급 평수 <span className="text-rose-500">*</span></span>
                   </label>
 
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2">
                     <input
                       id="quote-pyeong"
                       type="number"
@@ -532,32 +536,34 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
                         setPyeong(e.target.value);
                         if (errorMessage) setErrorMessage("");
                       }}
-                      placeholder="공급 평수를 입력하세요"
-                      className="flex-1 px-4 py-3 bg-slate-50 border border-slate-300 rounded-sm text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-hidden focus:bg-white focus:border-[#1b589f] focus:ring-2 focus:ring-[#1b589f]/20 transition-all"
+                      placeholder="평수"
+                      className={`flex-1 ${isModal ? "px-3 py-2" : "px-4 py-3"} bg-slate-50 border border-slate-300 rounded-sm text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-hidden focus:bg-white focus:border-[#1b589f] focus:ring-2 focus:ring-[#1b589f]/20 transition-all`}
                     />
-                    <div className="relative w-28 shrink-0">
+                    <div className="relative w-20 shrink-0">
                       <select
                         aria-label="면적 단위 선택"
                         value={areaUnit}
                         onChange={(e) => setAreaUnit(e.target.value as "평" | "㎡")}
-                        className="w-full px-4 py-3 pr-8 bg-slate-50 border border-slate-300 rounded-sm text-sm font-medium text-slate-900 focus:outline-hidden focus:bg-white focus:border-[#1b589f] focus:ring-2 focus:ring-[#1b589f]/20 cursor-pointer appearance-none transition-all"
+                        className={`w-full ${isModal ? "px-2 py-2" : "px-4 py-3"} pr-6 bg-slate-50 border border-slate-300 rounded-sm text-sm font-medium text-slate-900 focus:outline-hidden focus:bg-white focus:border-[#1b589f] focus:ring-2 focus:ring-[#1b589f]/20 cursor-pointer appearance-none transition-all`}
                       >
                         <option value="평">평</option>
                         <option value="㎡">㎡</option>
                       </select>
-                      <ChevronDown className="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2]" />
+                      <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2]" />
                     </div>
                   </div>
-                  <p className="text-xs text-rose-600 mt-1.5 leading-relaxed font-medium">
-                    ※ 아파트의 경우 전용면적이 아닌 <strong>공급/분양 {areaUnit === "평" ? "평수" : "면적"}</strong>로 기재해 주세요.
-                  </p>
+                  {!isModal && (
+                    <p className="text-xs text-rose-600 mt-1.5 leading-relaxed font-medium">
+                      ※ 아파트의 경우 전용면적이 아닌 <strong>공급/분양 {areaUnit === "평" ? "평수" : "면적"}</strong>로 기재해 주세요.
+                    </p>
+                  )}
                 </div>
 
                 <div>
-                  <label htmlFor="quote-balcony" className="block text-sm font-bold text-slate-900 mb-2">
+                  <label htmlFor="quote-balcony" className={`block text-xs font-bold text-slate-900 ${isModal ? "mb-1.5" : "mb-2"}`}>
                     <span>베란다 개수 <span className="text-rose-500">*</span></span>
                   </label>
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2">
                     <div className="relative flex-1">
                       <select
                         id="quote-balcony"
@@ -566,12 +572,12 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
                           setBalconyCount(e.target.value);
                           if (errorMessage) setErrorMessage("");
                         }}
-                        className={`w-full px-4 py-3 pr-8 bg-slate-50 border border-slate-300 rounded-sm text-sm font-medium focus:outline-hidden focus:bg-white focus:border-[#1b589f] focus:ring-2 focus:ring-[#1b589f]/20 transition-all cursor-pointer appearance-none ${
+                        className={`w-full ${isModal ? "px-3 py-2" : "px-4 py-3"} pr-8 bg-slate-50 border border-slate-300 rounded-sm text-sm font-medium focus:outline-hidden focus:bg-white focus:border-[#1b589f] focus:ring-2 focus:ring-[#1b589f]/20 transition-all cursor-pointer appearance-none ${
                           balconyCount ? "text-slate-900" : "text-slate-400"
                         }`}
                       >
                         <option value="" disabled hidden>
-                          베란다 개수를 입력하세요
+                          개수 선택
                         </option>
                         {BALCONY_OPTIONS.map((opt) => (
                           <option key={opt} value={opt} className="text-slate-900">
@@ -579,14 +585,14 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
                           </option>
                         ))}
                       </select>
-                      <ChevronDown className="w-4 h-4 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2]" />
+                      <ChevronDown className="w-3.5 h-3.5 text-slate-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none stroke-[2]" />
                     </div>
                     <button
                       type="button"
                       onClick={() => setShowBalconyGuideModal(true)}
-                      className="px-3.5 py-3 shrink-0 bg-sky-50 hover:bg-sky-100 text-[#1b589f] border border-sky-200 hover:border-sky-300 rounded-sm text-sm font-bold transition-all cursor-pointer shadow-xs whitespace-nowrap"
+                      className={`${isModal ? "px-2 py-2 text-xs" : "px-3.5 py-3 text-sm"} shrink-0 bg-sky-50 hover:bg-sky-100 text-[#1b589f] border border-sky-200 hover:border-sky-300 rounded-sm font-bold transition-all cursor-pointer shadow-xs whitespace-nowrap`}
                     >
-                      베란다 확인
+                      안내
                     </button>
                   </div>
                 </div>
@@ -594,12 +600,12 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
 
               {/* 5. 추가 서비스 신청 (줄눈시공, 탄성코트) */}
               <div>
-                <label className="block text-sm font-bold text-slate-900 mb-3">
+                <label className={`block text-xs font-bold text-slate-900 ${isModal ? "mb-2" : "mb-3"}`}>
                   <span>추가 서비스 신청 (선택)</span>
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div className={`grid grid-cols-1 sm:grid-cols-2 ${isModal ? "gap-2" : "gap-3.5"}`}>
                   <label
-                    className={`flex items-center gap-3.5 p-4 rounded-sm border cursor-pointer transition-all ${
+                    className={`flex items-center gap-2.5 ${isModal ? "p-2" : "p-4"} rounded-sm border cursor-pointer transition-all ${
                       additionalServices.includes("줄눈시공")
                         ? "border-[#1b589f] bg-sky-50/70 ring-1 ring-[#1b589f]"
                         : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
@@ -612,28 +618,30 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
                       className="sr-only"
                     />
                     <div
-                      className={`w-5 h-5 rounded-xs flex items-center justify-center border transition-colors shrink-0 ${
+                      className={`w-4 h-4 rounded-xs flex items-center justify-center border transition-colors shrink-0 ${
                         additionalServices.includes("줄눈시공")
                           ? "bg-[#1b589f] border-[#1b589f] text-white"
                           : "border-slate-300 bg-white"
                       }`}
                     >
                       {additionalServices.includes("줄눈시공") && (
-                        <Check className="w-3.5 h-3.5 stroke-[3]" />
+                        <Check className="w-2.5 h-2.5 stroke-[3]" />
                       )}
                     </div>
                     <div>
-                      <span className="text-sm font-bold text-slate-900 block">
+                      <span className={`${isModal ? "text-xs" : "text-sm"} font-bold text-slate-900 block`}>
                         줄눈시공
                       </span>
-                      <span className="text-xs text-slate-500 font-normal">
-                        욕실/현관/베란다 타일 곰팡이 방지 친환경 줄눈
-                      </span>
+                      {!isModal && (
+                        <span className="text-xs text-slate-500 font-normal">
+                          욕실/현관/베란다 타일 곰팡이 방지 친환경 줄눈
+                        </span>
+                      )}
                     </div>
                   </label>
 
                   <label
-                    className={`flex items-center gap-3.5 p-4 rounded-sm border cursor-pointer transition-all ${
+                    className={`flex items-center gap-2.5 ${isModal ? "p-2" : "p-4"} rounded-sm border cursor-pointer transition-all ${
                       additionalServices.includes("탄성코트")
                         ? "border-[#1b589f] bg-sky-50/70 ring-1 ring-[#1b589f]"
                         : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
@@ -646,47 +654,49 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
                       className="sr-only"
                     />
                     <div
-                      className={`w-5 h-5 rounded-xs flex items-center justify-center border transition-colors shrink-0 ${
+                      className={`w-4 h-4 rounded-xs flex items-center justify-center border transition-colors shrink-0 ${
                         additionalServices.includes("탄성코트")
                           ? "bg-[#1b589f] border-[#1b589f] text-white"
                           : "border-slate-300 bg-white"
                       }`}
                     >
                       {additionalServices.includes("탄성코트") && (
-                        <Check className="w-3.5 h-3.5 stroke-[3]" />
+                        <Check className="w-2.5 h-2.5 stroke-[3]" />
                       )}
                     </div>
                     <div>
-                      <span className="text-sm font-bold text-slate-900 block">
+                      <span className={`${isModal ? "text-xs" : "text-sm"} font-bold text-slate-900 block`}>
                         탄성코트
                       </span>
-                      <span className="text-xs text-slate-500 font-normal">
-                        베란다/세탁실/실외기실 결로 및 곰팡이 완벽 방지
-                      </span>
+                      {!isModal && (
+                        <span className="text-xs text-slate-500 font-normal">
+                          베란다/세탁실/실외기실 결로 및 곰팡이 완벽 방지
+                        </span>
+                      )}
                     </div>
                   </label>
                 </div>
               </div>
 
               {/* 개인정보 수집 및 이용 동의 */}
-              <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-                <label className="flex items-center gap-2.5 cursor-pointer text-xs text-slate-600 font-normal select-none">
+              <div className={`${isModal ? "pt-1" : "pt-2"} border-t border-slate-100 flex items-center justify-between`}>
+                <label className="flex items-center gap-2.5 cursor-pointer text-[10px] sm:text-xs text-slate-600 font-normal select-none">
                   <input
                     type="checkbox"
                     checked={privacyAgreed}
                     onChange={(e) => setPrivacyAgreed(e.target.checked)}
-                    className="w-4 h-4 text-[#1b589f] rounded-xs border-slate-300 focus:ring-[#1b589f]"
+                    className="w-3.5 h-3.5 text-[#1b589f] rounded-xs border-slate-300 focus:ring-[#1b589f]"
                   />
                   <span>
-                    [필수] 견적 상담 및 일정 안내를 위한 개인정보 수집·이용에 동의합니다.
+                    [필수] 개인정보 수집 및 이용에 동의합니다.
                   </span>
                 </label>
               </div>
 
               {/* Error Alert */}
               {errorMessage && (
-                <div className="p-3.5 rounded-sm bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2 animate-shake">
-                  <span className="w-1.5 h-1.5 rounded-full bg-rose-600 shrink-0" />
+                <div className={`${isModal ? "p-2" : "p-3.5"} rounded-sm bg-rose-50 border border-rose-200 text-rose-700 text-[10px] sm:text-xs font-semibold flex items-center gap-2 animate-shake`}>
+                  <span className="w-1 h-1 rounded-full bg-rose-600 shrink-0" />
                   <span>{errorMessage}</span>
                 </div>
               )}
@@ -695,7 +705,7 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
               <div>
                 <button
                   type="submit"
-                  className="w-full py-4 px-6 bg-[#1b589f] hover:bg-[#164883] text-white font-extrabold text-base sm:text-lg rounded-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer group"
+                  className={`w-full ${isModal ? "py-3" : "py-4"} px-6 bg-[#1b589f] hover:bg-[#164883] text-white font-extrabold ${isModal ? "text-sm" : "text-base sm:text-lg"} rounded-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer group`}
                 >
                   <span>무료 견적 받기</span>
                 </button>

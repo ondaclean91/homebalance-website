@@ -21,7 +21,7 @@ export const HomeFaqSection: React.FC<HomeFaqSectionProps> = ({ onNavigate }) =>
       id="home-faq-section"
       className="py-24 bg-white text-slate-900 border-b border-sky-100"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-10 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Title & Support Notice (4 cols) */}
           <div className="lg:col-span-4 space-y-5">
@@ -59,16 +59,11 @@ export const HomeFaqSection: React.FC<HomeFaqSectionProps> = ({ onNavigate }) =>
                 >
                   <button
                     onClick={() => toggleAccordion(faq.id)}
-                    className="w-full text-left p-5 flex items-center justify-between gap-4 bg-[#f8fbfe] hover:bg-sky-50 transition-colors cursor-pointer"
+                    className="w-full text-left p-5 flex items-center justify-between gap-4 bg-white hover:bg-sky-50 transition-colors cursor-pointer"
                     aria-expanded={isOpen}
                   >
-                    <div className="flex items-center gap-3">
-                      <span className="text-xs font-mono font-bold text-[#1b589f]">
-                        Q0{index + 1}
-                      </span>
-                      <span className="text-xs px-2 py-0.5 rounded-xs bg-sky-100 text-[#1b589f] font-semibold">
-                        {faq.categoryLabel}
-                      </span>
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-[#1b589f] font-extrabold font-mono">Q.</span>
                       <h3 className="text-sm sm:text-base font-semibold text-slate-900">
                         {faq.question}
                       </h3>
@@ -81,7 +76,7 @@ export const HomeFaqSection: React.FC<HomeFaqSectionProps> = ({ onNavigate }) =>
                   </button>
 
                   {isOpen && (
-                    <div className="p-5 pt-3 bg-white border-t border-sky-100 text-xs sm:text-sm text-slate-700 font-medium leading-relaxed animate-fadeIn">
+                    <div className="p-5 pt-3 bg-[#f8fbfe] border-t border-sky-100 text-xs sm:text-sm text-slate-700 font-medium leading-relaxed animate-fadeIn">
                       {faq.answer}
                     </div>
                   )}

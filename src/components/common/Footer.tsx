@@ -21,35 +21,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* Main Footer Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 pb-14 border-b border-white/10">
             {/* Col 1 & 2: Brand Identity & Contact with Quick Links to the right */}
-            <div className="lg:col-span-3 flex flex-col sm:flex-row sm:items-start justify-start gap-8 sm:gap-12 text-left max-w-xl">
-              <div className="flex flex-col items-start space-y-4 shrink-0">
-                <div className="flex items-start">
-                  <img
-                    src="/hblogo.webp"
-                    alt="홈밸런스 로고"
-                    className="h-10 w-auto object-contain brightness-0 invert drop-shadow-xs block -ml-[3px]"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
-                <div className="space-y-2 pt-1 w-full max-w-[220px] text-left">
-                  <div className="text-2xl font-bold font-mono tracking-tight text-white text-left">
-                    {PHONE_NUMBER}
-                  </div>
-                  <div className="pt-1">
-                    <a
-                      href={PHONE_TEL_LINK}
-                      className="inline-flex items-center justify-center gap-2 w-full py-2.5 px-3 rounded-sm bg-white text-[#1b589f] font-bold text-xs hover:bg-blue-50 transition-colors shadow-sm"
-                    >
-                      <Phone className="w-3.5 h-3.5 text-[#1b589f]" />
-                      <span>대표전화 연결하기</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
+            <div className="lg:col-span-3 flex flex-col items-start gap-6 text-left max-w-xl">
+              <div className="flex flex-col items-start space-y-4">
+                <img
+                  src="/hblogo.webp"
+                  alt="홈밸런스 로고"
+                  className="h-10 w-auto object-contain brightness-0 invert drop-shadow-xs block -ml-[3px]"
+                  referrerPolicy="no-referrer"
+                />
 
-              {/* Quick Links moved to the left closer to brand */}
-              <div className="pt-1 sm:pl-2">
-                <ul className="space-y-2.5 text-sm text-blue-200">
+                {/* Quick Links moved under the logo */}
+                <ul className="flex flex-col items-start gap-y-2.5 text-sm text-blue-200">
                   <li>
                     <button
                       onClick={() => onNavigate("brand")}

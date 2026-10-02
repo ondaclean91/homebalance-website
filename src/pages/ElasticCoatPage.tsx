@@ -27,22 +27,22 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
       label: "베란다",
       title: "베란다 결로 곰팡이 박멸 및 에어로겔 도포",
       desc: "들뜬 기존 페인트를 스크래핑하고 항균 퍼티로 기초를 잡은 후 균일 분사하여 쾌적한 공간을 조성했습니다.",
-      beforeImg: "elastic-balcony-before.jpg",
-      afterImg: "elastic-balcony-after.jpg"
+      beforeImg: "ac-1.webp",
+      afterImg: "ac-2.webp"
     },
     {
       label: "다용도실",
       title: "다용도실 오염 방지 및 단열 강화",
       desc: "결로가 심한 다용도실 벽면에 고기능성 세라믹 도료를 시공하여 단열 성능을 높이고 곰팡이 발생을 원천 차단했습니다.",
-      beforeImg: "elastic-utility-before.jpg",
-      afterImg: "elastic-utility-after.jpg"
+      beforeImg: "ac-3.webp",
+      afterImg: "ac-4.webp"
     },
     {
       label: "실외기실",
       title: "실외기실 결로 저감 및 습도 조절",
       desc: "공기 순환이 어려운 실외기실의 습기를 조절하는 다공성 도료를 시공하여 장기적인 결로 피해를 예방했습니다.",
-      beforeImg: "elastic-ac-before.jpg",
-      afterImg: "elastic-ac-after.jpg"
+      beforeImg: "ac-5.webp",
+      afterImg: "ac-6.webp"
     }
   ];
 
@@ -76,7 +76,7 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
 
       {/* 03 탄성코트가 필요한 이유 */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-10 lg:px-16">
           <motion.div
             initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -90,30 +90,34 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            variants={{
+              hidden: { opacity: 0 },
+              visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
+            }}
+            initial="hidden"
+            whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative"
           >
             {/* Subtle connecting line behind cards for desktop view */}
             <div className="hidden lg:block absolute top-[28%] left-10 right-10 h-0.5 bg-sky-200/70 -z-0" />
 
             {ELASTIC_COAT_SERVICE.whyNeeded.map((reason, idx) => (
-              <div
+              <motion.div
                 key={idx}
+                variants={{
+                  hidden: { opacity: 0, y: 35 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
+                }}
                 className="relative z-10 bg-[#f8fbfe] p-6 border border-sky-200/70 rounded-sm space-y-3 text-slate-900 shadow-xs hover:border-sky-300 transition-colors"
               >
-                <span className="text-xs font-mono font-bold text-[#1b589f]">
-                  POINT 0{idx + 1}
-                </span>
-                <h3 className="text-base font-bold text-slate-900">
+                <h3 className="text-lg font-bold text-slate-900">
                   {reason.title}
                 </h3>
-                <p className="text-xs text-slate-700 font-medium leading-relaxed">
+                <p className="text-sm text-slate-700 font-medium leading-relaxed">
                   {reason.desc}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </motion.div>
         </div>
@@ -121,7 +125,7 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
 
       {/* 04 시공 가능 공간 */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-10 lg:px-16">
           <motion.div
             initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -135,34 +139,38 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            variants={{
+              hidden: { opacity: 0 },
+              visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
+            }}
+            initial="hidden"
+            whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
             className="grid grid-cols-1 md:grid-cols-3 gap-8"
           >
-            {ELASTIC_COAT_SERVICE.spaces.map((space) => (
-              <div
+            {ELASTIC_COAT_SERVICE.spaces.map((space, idx) => (
+              <motion.div
                 key={space.name}
-                className="bg-white border border-sky-200/70 rounded-sm p-6 space-y-3 text-center shadow-xs"
+                variants={{
+                  hidden: { opacity: 0, y: 35 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
+                }}
+                className="bg-white border border-sky-200/70 rounded-sm overflow-hidden text-center shadow-xs group"
               >
-                <div className="mb-2 p-1 bg-[#f8fbfe] border border-sky-200/70 rounded-xs">
-                  <ImagePlaceholder
-                    label={space.placeholderLabel}
-                    subLabel={`${space.className}.jpg`}
-                    className={space.className}
-                    aspectRatio="aspect-16/10"
-                    minHeight="min-h-[160px]"
-                    dark={false}
+                <div className="w-full aspect-[4/3] overflow-hidden">
+                  <img
+                    src={`/ts-${idx + 1}.webp`}
+                    alt={`${space.name} 시공 사례`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
                   />
                 </div>
-                <h3 className="text-lg font-bold text-slate-900">
-                  {space.name}
-                </h3>
-                <p className="text-xs text-slate-700 font-medium leading-relaxed">
-                  {space.desc}
-                </p>
-              </div>
+                <div className="p-6">
+                  <h3 className="text-lg font-bold text-slate-900">
+                    {space.name}
+                  </h3>
+                </div>
+              </motion.div>
             ))}
           </motion.div>
         </div>
@@ -170,7 +178,7 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
 
       {/* 05 시공 과정 */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-10 lg:px-16">
           <motion.div
             initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -227,7 +235,7 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
 
       {/* 06 Before / After */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-10 lg:px-16">
           <motion.div
             initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -299,28 +307,63 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
         </div>
       </section>
 
+      {/* 06-2 도급업자배상책임보험 안심 보증 */}
+      <section className="py-16 sm:py-20 bg-[#f0f6fc] text-slate-900 relative overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full px-4 sm:px-10 lg:px-16"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-center">
+            {/* Left: Insurance Certificate Plaque Image */}
+            <div className="md:col-span-5 flex justify-center items-center">
+              <div className="relative group max-w-[320px] sm:max-w-[360px] w-full">
+                <div className="absolute -inset-2 bg-linear-to-r from-amber-400/20 via-sky-400/20 to-blue-500/20 rounded-2xl blur-xl opacity-75 group-hover:opacity-100 transition duration-500 pointer-events-none" />
+                <img
+                  src="/mb-1.webp"
+                  alt="홈밸런스 메리츠화재 도급업자 배상책임보험 가입 인증서"
+                  className="relative z-10 w-full h-auto object-contain drop-shadow-2xl hover:scale-[1.02] transition-transform duration-300 mx-auto"
+                />
+              </div>
+            </div>
+
+            {/* Right: User's Requested Brand Statement */}
+            <div className="md:col-span-7 text-center md:text-left">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-snug sm:leading-snug lg:leading-tight tracking-tight">
+                <span className="block text-slate-800">공간의 가치를 높이는 일,</span>
+                <span className="block text-[#1b589f] mt-1.5">더 깊은 책임감과 정직함으로 시작하겠습니다.</span>
+              </h2>
+              <p className="mt-3 sm:mt-4 text-sm sm:text-base text-slate-600 font-medium">
+                영업배상책임보험으로 안심하고 맡기실 수 있습니다.
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
       {/* 08 관련 후기 & 09 FAQ */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 35 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="text-center mb-12"
-            >
-              <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
-                탄성코트 핵심 질문
-              </h2>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, y: 35 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-            >
-              {elasticFaqs.map((faq) => {
+        <div className="w-full px-4 sm:px-10 lg:px-16">
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+              탄성코트 핵심 질문
+            </h2>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+          >
+            {elasticFaqs.map((faq) => {
                 const isOpen = faqOpenId === faq.id;
                 return (
                   <div
@@ -350,7 +393,6 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
                 );
               })}
             </motion.div>
-          </div>
         </div>
       </section>
 
@@ -361,13 +403,13 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6"
+          className="w-full px-4 sm:px-10 lg:px-16 space-y-6"
         >
           <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
             탄성코트 맞춤 상담하세요
           </h2>
           <p className="text-sm text-slate-700 font-medium">
-            신축 입주 및 기존 구축 발코니 보수 등 최적의 도료 선택을 도와드립니다.
+            신축 입주 및 기존 구축 베란다 보수 등 최적의 도료 선택을 도와드립니다.
           </p>
           <div className="pt-2">
             <PhoneCtaButton

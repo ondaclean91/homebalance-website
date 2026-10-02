@@ -97,9 +97,106 @@ export const GroutPage: React.FC<GroutPageProps> = ({
         </div>
       </section>
 
+      {/* 01-2 왜 줄눈시공이 필요할까요? */}
+      <section className="py-24 bg-[#f0f6fc] text-slate-900">
+        <div className="w-full px-4 sm:px-10 lg:px-16">
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="mb-14 text-center"
+          >
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center leading-relaxed">
+              왜 줄눈시공이 필요할까요?
+            </h2>
+          </motion.div>
+
+          <motion.div
+            variants={{
+              hidden: { opacity: 0 },
+              visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
+            }}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
+            {[
+              { title: "오염과 변색 방지", desc: "타일 사이에 때, 물때, 곰팡이가 스며드는 것을 줄여 깔끔한 상태를 오래 유지할 수 있습니다." },
+              { title: "청소 및 관리가 편리", desc: "일반 백시멘트보다 오염이 덜 달라붙어 욕실, 주방, 베란다 등의 청소가 훨씬 쉬워집니다." },
+              { title: "곰팡이·세균 번식 감소", desc: "수분이 쉽게 스며들지 않아 습한 공간에서 발생하기 쉬운 곰팡이와 세균 번식을 줄이는 데 도움이 됩니다." },
+              { title: "공간의 완성도 향상", desc: "줄눈 색상과 마감에 따라 타일이 더욱 선명하고 고급스럽게 보여 인테리어 효과를 높일 수 있습니다." },
+            ].map((item, idx) => (
+              <motion.div
+                key={idx}
+                variants={{
+                  hidden: { opacity: 0, y: 35 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
+                }}
+                className="bg-[#f8fbfe] p-6 border border-sky-200/70 rounded-sm space-y-3 text-slate-900 shadow-xs hover:border-sky-300 transition-colors"
+              >
+                <h3 className="text-lg font-bold text-slate-900">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-slate-700 font-medium leading-relaxed">
+                  {item.desc}
+                </p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* 03 주요 시공 공간 */}
+      <section className="py-24 bg-[#f0f6fc] text-slate-900">
+        <div className="w-full px-4 sm:px-10 lg:px-16">
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="text-center mb-14"
+          >
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center">
+              어느 공간에 하나요?
+            </h2>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 35 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+          >
+            {GROUT_SERVICE.spaces.map((space, idx) => (
+              <div
+                key={space.name}
+                className="bg-[#f8fbfe] border border-sky-200/70 rounded-none text-slate-900 shadow-xs flex flex-col group overflow-hidden"
+              >
+                <div className="overflow-hidden aspect-4/3 relative bg-slate-100 border-b border-sky-100">
+                  <img
+                    src={`/jk-${idx + 1}.webp`}
+                    alt={`${space.name} 줄눈 시공 대표 사진`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="p-5 text-center">
+                  <h3 className="text-base font-bold text-slate-900">
+                    {space.name}
+                  </h3>
+                </div>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
       {/* 02 시공 과정 */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-10 lg:px-16">
           <motion.div
             initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -137,7 +234,7 @@ export const GroutPage: React.FC<GroutPageProps> = ({
                       loading="lazy"
                     />
                   </div>
-                  <h3 className="text-base font-bold text-slate-900 leading-snug text-center sm:text-left">{step.title}</h3>
+                  <h3 className="text-base font-bold text-slate-900 leading-snug text-center">{step.title}</h3>
                 </div>
 
                 {/* Arrow between cards */}
@@ -171,57 +268,11 @@ export const GroutPage: React.FC<GroutPageProps> = ({
         </div>
       </section>
 
-      {/* 03 주요 시공 공간 */}
-      <section className="py-24 bg-[#f0f6fc] text-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="text-center mb-14"
-          >
-            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 text-center">
-              어느 공간에 하나요?
-            </h2>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-          >
-            {GROUT_SERVICE.spaces.map((space, idx) => (
-              <div
-                key={space.name}
-                className="bg-[#f8fbfe] border border-sky-200/70 rounded-none text-slate-900 shadow-xs flex flex-col"
-              >
-                <div className="overflow-hidden aspect-4/3 relative bg-slate-100">
-                  <img
-                    src={`/jk-${idx + 1}.webp`}
-                    alt={`${space.name} 줄눈 시공 대표 사진`}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="p-5 text-center">
-                  <h3 className="text-base font-bold text-slate-900">
-                    {space.name}
-                  </h3>
-                </div>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
 
 
       {/* 06 Before / After */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-10 lg:px-16">
           <motion.div
             initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -329,7 +380,7 @@ export const GroutPage: React.FC<GroutPageProps> = ({
 
       {/* 05 줄눈 컬러 샘플 */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-10 lg:px-16">
           <motion.div
             initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -386,7 +437,7 @@ export const GroutPage: React.FC<GroutPageProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"
+          className="w-full px-4 sm:px-10 lg:px-16"
         >
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-14 items-center">
             {/* Left: Insurance Certificate Plaque Image */}
@@ -419,7 +470,7 @@ export const GroutPage: React.FC<GroutPageProps> = ({
 
       {/* 09 FAQ - 줄눈시공 핵심 질문 */}
       <section className="py-24 bg-[#f0f6fc] text-slate-900">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full px-4 sm:px-10 lg:px-16">
           <motion.div
             initial={{ opacity: 0, y: 35 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -479,7 +530,7 @@ export const GroutPage: React.FC<GroutPageProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6"
+          className="w-full px-4 sm:px-10 lg:px-16 space-y-6"
         >
           <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
             줄눈 시공 상담 안내

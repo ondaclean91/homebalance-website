@@ -227,7 +227,7 @@ export const ELASTIC_COAT_SERVICE = {
   title: "탄성코트 (ARCHITECTURAL COATING)",
   tagline: "건축물의 호흡을 지키는 프리미엄 단열·항곰팡이 코팅",
   description:
-    "아파트 발코니 및 다용도실의 겨울철 결로 현상과 여름철 곰팡이 취약성을 보완하는 고기능성 수성 친환경 특수 도료 시공 서비스입니다.",
+    "아파트 베란다 및 다용도실의 겨울철 결로 현상과 여름철 곰팡이 취약성을 보완하는 고기능성 수성 친환경 특수 도료 시공 서비스입니다.",
   whyNeeded: [
     {
       title: "결로 저감 및 수분 조절",
@@ -248,7 +248,7 @@ export const ELASTIC_COAT_SERVICE = {
   ],
   spaces: [
     {
-      name: "앞·뒤 발코니",
+      name: "앞·뒤 베란다",
       desc: "외기에 직접 면하여 결로와 곰팡이 위험이 가장 높은 공간",
       placeholderLabel: "발코니 탄성코트 시공 이미지 영역",
       className: "elastic-balcony-image",

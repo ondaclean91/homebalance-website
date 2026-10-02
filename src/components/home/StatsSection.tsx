@@ -23,15 +23,15 @@ export const StatsSection: React.FC = () => {
       value: 98,
       suffix: "%",
       description: "엄격한 품질 검수와 사후관리 보장",
-      icon: <Award className="w-6 h-6 text-[#1b589f]" />,
+      icon: <img src="/ic-1.webp" alt="고객 만족도 아이콘" className="w-full h-full object-contain" />,
     },
     {
       id: "projects",
       label: "누적 작업 건수",
-      value: 26000,
+      value: 26572,
       suffix: "+",
       description: "다양한 주거 형태별 풍부한 시공 노하우",
-      icon: <CheckCircle2 className="w-6 h-6 text-[#1b589f]" />,
+      icon: <img src="/ic-2.webp" alt="누적 작업 건수 아이콘" className="w-full h-full object-contain" />,
     },
     {
       id: "direct",
@@ -39,7 +39,7 @@ export const StatsSection: React.FC = () => {
       value: 100,
       suffix: "%",
       description: "외주 없는 본사 소속 전문 마스터 팀 투입",
-      icon: <Users className="w-6 h-6 text-[#1b589f]" />,
+      icon: <img src="/ic-3.webp" alt="직영 전담제 아이콘" className="w-full h-full object-contain" />,
     },
   ];
 
@@ -49,7 +49,7 @@ export const StatsSection: React.FC = () => {
       ref={ref}
       className="py-24 bg-[#f0f6fc] text-slate-900 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="w-full px-4 sm:px-10 lg:px-16 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 text-center">
           {stats.map((stat, index) => (
             <motion.div
@@ -60,7 +60,7 @@ export const StatsSection: React.FC = () => {
               className="flex flex-col items-center justify-between text-center p-4"
             >
               <div>
-                <div className="w-12 h-12 rounded-lg bg-[#1b589f]/10 flex items-center justify-center mb-4 mx-auto text-[#1b589f]">
+                <div className="w-20 h-20 mb-4 mx-auto">
                   {stat.icon}
                 </div>
                 <h3 className="text-sm font-bold uppercase tracking-wider text-[#1b589f] mb-1">
