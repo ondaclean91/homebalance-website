@@ -16,7 +16,6 @@ export const FaqPage: React.FC = () => {
     { id: "grout", label: "줄눈" },
     { id: "elastic-coat", label: "탄성코트" },
     { id: "booking", label: "예약/결제" },
-    { id: "policy", label: "서비스 기본 정책" },
   ];
 
   const filteredFaqs = FAQ_DATA.filter((item) => {
