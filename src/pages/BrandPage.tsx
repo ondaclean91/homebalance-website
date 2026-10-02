@@ -86,7 +86,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
               <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
                 시작은 기본에서부터
               </h2>
-              <p className="text-base sm:text-lg text-slate-700 font-medium leading-relaxed whitespace-pre-line">
+              <p className="text-lg sm:text-xl text-slate-700 font-medium leading-relaxed whitespace-pre-line">
                 고객이 원하는 것은 단순한 청소만이 아니었습니다.
                 <br />
                 약속을 지키고, 끝까지 책임지는 서비스를 원했습니다.

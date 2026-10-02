@@ -164,15 +164,22 @@ export const GroutPage: React.FC<GroutPageProps> = ({
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 35 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            variants={{
+              hidden: { opacity: 0 },
+              visible: { opacity: 1, transition: { staggerChildren: 0.2 } },
+            }}
+            initial="hidden"
+            whileInView="visible"
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
           >
             {GROUT_SERVICE.spaces.map((space, idx) => (
-              <div
+              <motion.div
                 key={space.name}
+                variants={{
+                  hidden: { opacity: 0, y: 35 },
+                  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
+                }}
                 className="bg-[#f8fbfe] border border-sky-200/70 rounded-none text-slate-900 shadow-xs flex flex-col group overflow-hidden"
               >
                 <div className="overflow-hidden aspect-4/3 relative bg-slate-100 border-b border-sky-100">
@@ -188,7 +195,7 @@ export const GroutPage: React.FC<GroutPageProps> = ({
                     {space.name}
                   </h3>
                 </div>
-              </div>
+                </motion.div>
             ))}
           </motion.div>
         </div>
