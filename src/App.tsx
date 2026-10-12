@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Routes, Route, useNavigate, useLocation } from "react-router-dom";
 import { PageId, ReviewItem, InquiryItem } from "./types";
 import { INITIAL_REVIEWS } from "./data/reviews";
 import { Header } from "./components/common/Header";
@@ -15,7 +16,9 @@ import { ReviewsPage } from "./pages/ReviewsPage";
 import { FaqPage } from "./pages/FaqPage";
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageId>("home");
+  const navigate = useNavigate();
+  const location = useLocation();
+  const currentPage = (location.pathname.substring(1) || "home") as PageId;
   const [cleaningSubId, setCleaningSubId] = useState<string | undefined>(undefined);
   
   const [reviews, setReviews] = useState<ReviewItem[]>(() => {
@@ -41,11 +44,12 @@ export default function App() {
   const [selectedReview, setSelectedReview] = useState<ReviewItem | null>(null);
 
   const handleNavigate = (page: PageId, subId?: string) => {
-    setCurrentPage(page);
     if (page === "cleaning" && subId) {
       setCleaningSubId(subId);
+      navigate(`/cleaning?sub=${subId}`);
     } else {
       setCleaningSubId(undefined);
+      navigate(`/${page}`);
     }
     window.scrollTo({ top: 0, behavior: "auto" });
   };
@@ -53,7 +57,7 @@ export default function App() {
   const handleSelectReview = (review: ReviewItem | null) => {
     setSelectedReview(review);
     if (review && currentPage !== "reviews") {
-      setCurrentPage("reviews");
+      navigate("/reviews");
       window.scrollTo({ top: 0, behavior: "auto" });
     }
   };
@@ -65,41 +69,16 @@ export default function App() {
 
       {/* Main Page Routing Switch */}
       <div className="flex-1 w-full">
-        {currentPage === "home" && (
-          <HomePage
-            onNavigate={handleNavigate}
-            onSelectReview={handleSelectReview}
-          />
-        )}
-        {currentPage === "brand" && <BrandPage onNavigate={handleNavigate} />}
-        {currentPage === "cleaning" && (
-          <CleaningPage
-            initialSubId={cleaningSubId}
-            onNavigate={handleNavigate}
-            onSelectReview={handleSelectReview}
-            onAddInquiry={handleAddInquiry}
-          />
-        )}
-        {currentPage === "grout" && (
-          <GroutPage
-            onNavigate={handleNavigate}
-            onSelectReview={handleSelectReview}
-          />
-        )}
-        {currentPage === "elastic-coat" && (
-          <ElasticCoatPage
-            onNavigate={handleNavigate}
-            onSelectReview={handleSelectReview}
-          />
-        )}
-        {currentPage === "reviews" && (
-          <ReviewsPage
-            reviews={reviews}
-            selectedReview={selectedReview}
-            onSelectReview={setSelectedReview}
-          />
-        )}
-        {currentPage === "faq" && <FaqPage />}
+        <Routes>
+          <Route path="/" element={<HomePage onNavigate={handleNavigate} onSelectReview={handleSelectReview} />} />
+          <Route path="/home" element={<HomePage onNavigate={handleNavigate} onSelectReview={handleSelectReview} />} />
+          <Route path="/brand" element={<BrandPage onNavigate={handleNavigate} />} />
+          <Route path="/cleaning" element={<CleaningPage initialSubId={cleaningSubId} onNavigate={handleNavigate} onSelectReview={handleSelectReview} onAddInquiry={handleAddInquiry} />} />
+          <Route path="/grout" element={<GroutPage onNavigate={handleNavigate} onSelectReview={handleSelectReview} />} />
+          <Route path="/elastic-coat" element={<ElasticCoatPage onNavigate={handleNavigate} onSelectReview={handleSelectReview} />} />
+          <Route path="/reviews" element={<ReviewsPage reviews={reviews} selectedReview={selectedReview} onSelectReview={setSelectedReview} />} />
+          <Route path="/faq" element={<FaqPage />} />
+        </Routes>
       </div>
 
       {/* Persistent Corporate Footer */}

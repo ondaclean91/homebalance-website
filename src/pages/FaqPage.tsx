@@ -48,9 +48,7 @@ export const FaqPage: React.FC = () => {
                 자주 묻는 질문 (FAQ)
               </motion.div>
             </h1>
-            <p className="text-sm sm:text-base text-blue-100 font-normal leading-relaxed">
-              시공 전 궁금하신 점을 카테고리별로 모았습니다. 검색창을 통해 원하는 키워드를 빠르게 찾으실 수 있습니다.
-            </p>
+           
           </div>
 
           {/* Search Input */}
@@ -59,7 +57,7 @@ export const FaqPage: React.FC = () => {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="궁금한 내용을 검색해보세요 (예: 분진, A/S, 스팀, 케라폭시)"
+              placeholder="궁금한 내용을 검색해보세요"
               className="w-full bg-[#14447c] text-white placeholder-blue-200/70 text-xs sm:text-sm pl-10 pr-4 py-3 rounded-sm border border-white/20 focus:outline-none focus:border-white transition-colors"
             />
             <Search className="w-4 h-4 text-blue-200 absolute left-3.5 top-3.5" />
@@ -142,9 +140,6 @@ export const FaqPage: React.FC = () => {
           <div className="mt-16 p-8 bg-sky-100/80 border border-sky-200 text-slate-900 rounded-sm flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
             <div className="space-y-1 text-center sm:text-left">
               <h4 className="text-base font-bold text-slate-900">찾으시는 질문이 없으신가요?</h4>
-              <p className="text-xs text-slate-700 font-medium">
-                전문 상담원이 전화로 세부 궁금증을 즉시 해결해 드립니다.
-              </p>
             </div>
             <PhoneCtaButton
               label="전화로 바로 문의하기"

@@ -79,7 +79,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
         <div className="w-full px-4 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div
-              className={`lg:col-span-6 space-y-6 transition-all duration-1000 ease-out transform ${
+              className={`lg:col-span-6 space-y-6 text-center transition-all duration-1000 ease-out transform ${
                 section2Visible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-12"
@@ -105,13 +105,13 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
               }`}
             >
               <div className="p-2 border border-sky-200/70 bg-white rounded-xs shadow-md">
-                <ImagePlaceholder
-                  label="브랜드 소개 대표 이미지"
-                  subLabel="brand-about-company.jpg (1600x1200)"
-                  className="brand-intro-image"
-                  aspectRatio="aspect-4/3"
-                  minHeight="min-h-[320px]"
-                  dark={false}
+                <video
+                  src="/1012.mp4"
+                  className="w-full aspect-4/3 object-cover min-h-[320px]"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
                 />
               </div>
             </div>
@@ -131,19 +131,19 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
               }`}
             >
               <div className="p-2 border border-sky-200/70 bg-white rounded-xs shadow-md">
-                <ImagePlaceholder
-                  label="좋은 서비스 실천 현장 이미지"
-                  subLabel="brand-good-service.jpg (1200x800)"
-                  className="brand-service-image"
-                  aspectRatio="aspect-4/3"
-                  minHeight="min-h-[280px]"
-                  dark={false}
+                <video
+                  src="/1012(1).mp4"
+                  className="w-full aspect-4/3 object-cover min-h-[280px]"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
                 />
               </div>
             </div>
 
             <div
-              className={`lg:col-span-6 space-y-6 order-1 lg:order-2 transition-all duration-1000 ease-out transform ${
+              className={`lg:col-span-6 space-y-6 text-center order-1 lg:order-2 transition-all duration-1000 ease-out transform ${
                 section3Visible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-12"
@@ -169,7 +169,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
         <div className="w-full px-4 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div
-              className={`lg:col-span-6 space-y-6 transition-all duration-1000 ease-out transform ${
+              className={`lg:col-span-6 space-y-6 text-center transition-all duration-1000 ease-out transform ${
                 section4Visible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-12"
@@ -231,7 +231,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
             </div>
 
             <div
-              className={`lg:col-span-6 space-y-6 order-1 lg:order-2 transition-all duration-1000 ease-out transform ${
+              className={`lg:col-span-6 space-y-6 text-center order-1 lg:order-2 transition-all duration-1000 ease-out transform ${
                 section5Visible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-12"
