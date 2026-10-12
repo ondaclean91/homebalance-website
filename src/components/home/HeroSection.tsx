@@ -25,7 +25,7 @@ export const HeroSection: React.FC = () => {
         >
           <div className="h-px w-8 bg-white/50" />
           <span className="text-xs md:text-sm tracking-wider text-blue-200 font-medium">
-            홈서비스 전문 브랜드 · 홈밸런스
+            홈케어 전문 브랜드 · 홈밸런스
           </span>
         </motion.div>
 

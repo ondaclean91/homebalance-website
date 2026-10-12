@@ -4,6 +4,7 @@ import { ImagePlaceholder } from "../components/common/ImagePlaceholder";
 import { PhoneCtaButton } from "../components/common/PhoneCtaButton";
 import { ShieldCheck, Award, HeartHandshake, Sparkles, CheckCircle2, ChevronRight, Play } from "lucide-react";
 import { PageId } from "../types";
+import { QuoteFormModal } from "../components/common/QuoteFormModal";
 
 interface BrandPageProps {
   onNavigate: (page: PageId) => void;
@@ -15,6 +16,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
   const [section4Visible, setSection4Visible] = useState(false);
   const [section5Visible, setSection5Visible] = useState(false);
   const [section6Visible, setSection6Visible] = useState(false);
+  const [showInquiryForm, setShowInquiryForm] = useState(false);
 
   const section2Ref = useRef<HTMLElement>(null);
   const section3Ref = useRef<HTMLElement>(null);
@@ -348,13 +350,17 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
           </p>
           <div className="pt-2 flex justify-start">
             <PhoneCtaButton
-              label="상담 전화하기"
+              label="무료 견적 문의"
               size="lg"
               variant="primary"
+              showIcon={false}
+              onClick={() => setShowInquiryForm(true)}
             />
           </div>
         </div>
       </section>
+      
+      {showInquiryForm && <QuoteFormModal onClose={() => setShowInquiryForm(false)} />}
     </main>
   );
 };

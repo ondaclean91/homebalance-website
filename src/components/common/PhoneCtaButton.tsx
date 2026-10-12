@@ -10,6 +10,8 @@ interface PhoneCtaButtonProps {
   className?: string;
   id?: string;
   iconOnly?: boolean;
+  showIcon?: boolean;
+  onClick?: () => void;
 }
 
 export const PhoneCtaButton: React.FC<PhoneCtaButtonProps> = ({
@@ -20,6 +22,8 @@ export const PhoneCtaButton: React.FC<PhoneCtaButtonProps> = ({
   className = "",
   id,
   iconOnly = false,
+  showIcon = true,
+  onClick,
 }) => {
   const sizeStyles = {
     sm: "px-3.5 py-1.5 text-xs gap-1.5 tracking-tight",
@@ -50,17 +54,43 @@ export const PhoneCtaButton: React.FC<PhoneCtaButtonProps> = ({
     xl: "w-5 h-5",
   };
 
+  const baseClassName = `inline-flex items-center justify-center font-medium rounded-none transition-all duration-200 cursor-pointer select-none group whitespace-nowrap ${sizeStyles[size]} ${variantStyles[variant]} ${className}`;
+
+  if (onClick) {
+    return (
+      <button
+        id={id}
+        onClick={onClick}
+        className={baseClassName}
+        aria-label={`${label}`}
+      >
+        {showIcon && (
+          <Phone
+            className={`${iconSizes[size]} transition-transform duration-200 group-hover:scale-110 group-active:scale-95 shrink-0`}
+          />
+        )}
+        {!iconOnly && (
+          <span>
+            {label}
+          </span>
+        )}
+      </button>
+    );
+  }
+
   return (
     <a
       id={id}
       href={PHONE_TEL_LINK}
-      className={`inline-flex items-center justify-center font-medium rounded-none transition-all duration-200 cursor-pointer select-none group whitespace-nowrap ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
+      className={baseClassName}
       aria-label={`${label} - ${PHONE_NUMBER}`}
       title={`전화 연결: ${PHONE_NUMBER}`}
     >
-      <Phone
-        className={`${iconSizes[size]} transition-transform duration-200 group-hover:scale-110 group-active:scale-95 shrink-0`}
-      />
+      {showIcon && (
+        <Phone
+          className={`${iconSizes[size]} transition-transform duration-200 group-hover:scale-110 group-active:scale-95 shrink-0`}
+        />
+      )}
       {!iconOnly && (
         <span>
           {label}
