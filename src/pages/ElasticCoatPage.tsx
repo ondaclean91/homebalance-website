@@ -99,8 +99,7 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
             viewport={{ once: true, amount: 0.15 }}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 relative"
           >
-            {/* Subtle connecting line behind cards for desktop view */}
-            <div className="hidden lg:block absolute top-[28%] left-10 right-10 h-0.5 bg-sky-200/70 -z-0" />
+
 
             {ELASTIC_COAT_SERVICE.whyNeeded.map((reason, idx) => (
               <motion.div
