@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+@keyframes bgSlide {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
 @font-face {
   font-family: 'S-CoreDream';
   src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-3Light.woff') format('woff');

@@ -196,38 +196,55 @@ export const ElasticCoatPage: React.FC<ElasticCoatPageProps> = ({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-            className="flex flex-row gap-6 justify-center"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 relative"
           >
             {ELASTIC_COAT_SERVICE.processSteps.map((step, idx) => (
-              <React.Fragment key={step.step}>
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.15 + 0.3 }}
-                  className="flex-1 space-y-2 text-center max-w-[150px]"
-                >
-                  <div className="w-full">
+              <motion.div
+                key={step.step}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.15 + 0.3 }}
+                className="relative flex flex-col justify-between"
+              >
+                <div className="p-3 bg-[#f0f6fc] flex flex-col justify-start h-full">
+                  <div className="w-full aspect-square sm:aspect-square overflow-hidden mb-3 bg-[#f0f6fc] flex items-center justify-center p-1">
                     <img
                       src={`/tsc-${idx + 1}.webp`}
-                      alt={step.title}
-                      className="w-full h-auto object-cover"
+                      alt={`탄성코트 시공 단계 ${step.step} - ${step.title}`}
+                      className="w-72 sm:w-full h-72 sm:h-full object-contain"
+                      loading="lazy"
                     />
                   </div>
-                  <h3 className="text-sm font-bold text-slate-900">{step.title}</h3>
-                </motion.div>
+                  <h3 className="text-base font-bold text-slate-900 leading-snug text-center">{step.title}</h3>
+                </div>
+
+                {/* Arrow between cards */}
                 {idx < ELASTIC_COAT_SERVICE.processSteps.length - 1 && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: idx * 0.15 + 0.4 }}
-                    className="flex items-center justify-center pt-2"
-                  >
-                    <ArrowRight className="w-4 h-4 text-[#1b589f] stroke-[2.5]" />
-                  </motion.div>
+                  <>
+                    {/* Desktop XL (5 cols in 1 row) */}
+                    <div className="hidden xl:flex absolute -right-2.5 top-1/2 -translate-y-1/2 translate-x-1/2 z-10 text-[#1b589f] pointer-events-none">
+                      <ArrowRight className="w-5 h-5 stroke-[2.5]" />
+                    </div>
+                    {/* Desktop LG (3 cols in 2 rows) */}
+                    {idx % 3 !== 2 && (
+                      <div className="hidden lg:flex xl:hidden absolute -right-2.5 top-1/2 -translate-y-1/2 translate-x-1/2 z-10 text-[#1b589f] pointer-events-none">
+                        <ArrowRight className="w-5 h-5 stroke-[2.5]" />
+                      </div>
+                    )}
+                    {/* Tablet SM (2 cols in 3 rows) */}
+                    {idx % 2 === 0 && (
+                      <div className="hidden sm:flex lg:hidden absolute -right-2.5 top-1/2 -translate-y-1/2 translate-x-1/2 z-10 text-[#1b589f] pointer-events-none">
+                        <ArrowRight className="w-5 h-5 stroke-[2.5]" />
+                      </div>
+                    )}
+                    {/* Mobile 1 col (down arrow) */}
+                    <div className="flex sm:hidden justify-center py-2 text-[#1b589f]">
+                      <ChevronDown className="w-5 h-5" />
+                    </div>
+                  </>
                 )}
-              </React.Fragment>
+              </motion.div>
             ))}
           </motion.div>
         </div>

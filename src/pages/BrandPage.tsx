@@ -104,7 +104,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
                   : "opacity-0 translate-y-12"
               }`}
             >
-              <div className="p-2 border border-sky-200/70 bg-white rounded-xs shadow-md">
+              <div className="bg-white rounded-xs shadow-md">
                 <video
                   src="/1012.mp4"
                   className="w-full aspect-4/3 object-cover min-h-[320px]"
@@ -130,10 +130,10 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
                   : "opacity-0 translate-y-12"
               }`}
             >
-              <div className="p-2 border border-sky-200/70 bg-white rounded-xs shadow-md">
+              <div className="bg-white rounded-xs shadow-md">
                 <video
                   src="/1012(1).mp4"
-                  className="w-full aspect-4/3 object-cover min-h-[280px]"
+                  className="w-full aspect-4/3 object-cover min-h-[320px]"
                   autoPlay
                   loop
                   muted
@@ -165,44 +165,40 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 04 공간마다 필요한 방법은 다릅니다 */}
-      <section ref={section4Ref} className="py-24 bg-[#f0f6fc] text-slate-900 overflow-hidden">
-        <div className="w-full px-4 sm:px-10 lg:px-16">
+      <section ref={section4Ref} className="relative py-24 text-slate-900 overflow-hidden">
+        {/* Background Image with Repeating Effect, Right-to-Left Sliding Animation & Enhanced Darkening Overlay */}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <div className="absolute inset-0 bg-black/60 z-10 pointer-events-none" />
+          <div
+            className="absolute inset-0 w-[200%] h-full"
+            style={{
+              backgroundImage: 'url(/ppp-1.webp)',
+              backgroundRepeat: 'repeat-x',
+              backgroundSize: 'auto 100%',
+              animation: 'bgSlide 45s linear infinite',
+              willChange: 'transform',
+            }}
+          />
+        </div>
+        <div className="relative z-20 w-full px-4 sm:px-10 lg:px-16 text-white">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div
-              className={`lg:col-span-6 space-y-6 text-center transition-all duration-1000 ease-out transform ${
+              className={`lg:col-span-8 space-y-6 text-center lg:text-left transition-all duration-1000 ease-out transform ${
                 section4Visible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-12"
               }`}
             >
-              <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight drop-shadow-md">
                 공간마다 필요한 방법은 다릅니다
               </h2>
-              <p className="text-lg sm:text-xl text-slate-700 font-normal leading-relaxed whitespace-pre-line">
+              <p className="text-lg sm:text-xl text-slate-100 font-normal leading-relaxed whitespace-pre-line drop-shadow-sm">
                 홈밸런스는 정해진 방식보다 공간에 맞는 방법을 먼저 고민합니다.
                 <br />
                 더 깨끗하고 오래 쾌적한 공간을 만드는 것이 우리의 기준입니다.
               </p>
             </div>
-
-            <div
-              className={`lg:col-span-6 transition-all duration-1000 delay-150 ease-out transform ${
-                section4Visible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-12"
-              }`}
-            >
-              <div className="p-2 border border-sky-200/70 bg-white rounded-xs shadow-md">
-                <ImagePlaceholder
-                  label="맞춤 시공 솔루션 이미지"
-                  subLabel="brand-custom-solution.jpg (1200x800)"
-                  className="brand-solution-image"
-                  aspectRatio="aspect-4/3"
-                  minHeight="min-h-[280px]"
-                  dark={false}
-                />
-              </div>
-            </div>
+            <div className="lg:col-span-4"></div>
           </div>
         </div>
       </section>
@@ -212,26 +208,7 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
         <div className="w-full px-4 sm:px-10 lg:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div
-              className={`lg:col-span-6 order-2 lg:order-1 transition-all duration-1000 delay-150 ease-out transform ${
-                section5Visible
-                  ? "opacity-100 translate-y-0"
-                  : "opacity-0 translate-y-12"
-              }`}
-            >
-              <div className="p-2 border border-sky-200/70 bg-white rounded-xs shadow-md">
-                <ImagePlaceholder
-                  label="사람과 공간의 균형 이미지"
-                  subLabel="brand-human-space-balance.jpg (1200x800)"
-                  className="brand-balance-image"
-                  aspectRatio="aspect-4/3"
-                  minHeight="min-h-[280px]"
-                  dark={false}
-                />
-              </div>
-            </div>
-
-            <div
-              className={`lg:col-span-6 space-y-6 text-center order-1 lg:order-2 transition-all duration-1000 ease-out transform ${
+              className={`lg:col-span-6 space-y-6 text-center order-2 lg:order-1 transition-all duration-1000 ease-out transform ${
                 section5Visible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-12"
@@ -247,6 +224,22 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
                 <br />
                 공간의 균형이 삶의 균형으로 이어집니다.
               </p>
+            </div>
+
+            <div
+              className={`lg:col-span-6 order-1 lg:order-2 transition-all duration-1000 delay-150 ease-out transform ${
+                section5Visible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-12"
+              }`}
+            >
+              <div className="bg-white rounded-xs shadow-md overflow-hidden">
+                <img
+                  src="/fa-1.webp"
+                  alt="사람과 공간의 균형"
+                  className="w-full aspect-4/3 object-cover min-h-[320px]"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -340,22 +333,33 @@ export const BrandPage: React.FC<BrandPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* 07 전화 상담 CTA */}
-      <section className="py-20 bg-[#f0f6fc] text-slate-900">
-        <div className="w-full px-4 sm:px-10 lg:px-16 space-y-6 text-left">
-          <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-            홈밸런스와 지금 상담해 보세요
-          </h2>
-          <p className="text-lg sm:text-xl text-slate-700 font-normal leading-relaxed max-w-3xl">
-            견적 문의부터 소소한 청소 고민까지, 언제든 편안하게 말씀해 주세요.
-          </p>
-          <div className="pt-2 flex justify-start">
-            <PhoneCtaButton
-              label="무료 견적 문의"
-              size="lg"
-              variant="primary"
-              showIcon={false}
-              onClick={() => setShowInquiryForm(true)}
-            />
+      <section className="pt-0 pb-0 mt-0 bg-[#f0f6fc] text-slate-900">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                홈밸런스와 지금 상담해 보세요
+              </h2>
+              <p className="text-lg sm:text-xl text-slate-700 font-normal leading-relaxed">
+                견적 문의부터 소소한 청소 고민까지, 언제든 편안하게 말씀해 주세요.
+              </p>
+              <div className="pt-2 flex justify-center lg:justify-start">
+                <PhoneCtaButton
+                  label="무료 견적 문의"
+                  size="lg"
+                  variant="primary"
+                  showIcon={false}
+                  onClick={() => setShowInquiryForm(true)}
+                />
+              </div>
+            </div>
+            <div className="lg:col-span-6 flex justify-center lg:justify-end">
+              <img
+                src="/hblogo11.webp"
+                alt="홈밸런스 로고"
+                className="w-[360px] h-[360px] max-w-full object-contain lg:-ml-16"
+              />
+            </div>
           </div>
         </div>
       </section>
