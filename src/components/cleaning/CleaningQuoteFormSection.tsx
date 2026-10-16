@@ -106,6 +106,7 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
   const [additionalServices, setAdditionalServices] = useState<string[]>([]);
   const [privacyAgreed, setPrivacyAgreed] = useState<boolean>(true);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [showBalconyGuideModal, setShowBalconyGuideModal] = useState<boolean>(false);
 
@@ -197,9 +198,13 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
     if (errorMessage) setErrorMessage("");
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    if (!serviceType) {
+      setErrorMessage("서비스 종류를 선택해 주세요.");
+      return;
+    }
     if (!customerName.trim()) {
       setErrorMessage("고객 성함을 입력해 주세요.");
       return;
@@ -233,33 +238,68 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
       return;
     }
 
-    const now = new Date();
-    const formattedReceivedAt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-
-    const newInquiry: InquiryItem = {
-      id: `inq-${Date.now()}`,
-      receivedAt: formattedReceivedAt,
-      createdAt: now.toISOString().slice(0, 10),
-      customerName: customerName.trim(),
-      phoneNumber: phone,
-      phone: phone,
-      region: `${selectedProvince} ${selectedDistrict}`,
-      service: `${serviceType}${additionalServices.length > 0 ? ` (+${additionalServices.join(", ")})` : ""}`,
-      desiredService: `${serviceType}${additionalServices.length > 0 ? ` (+${additionalServices.join(", ")})` : ""}`,
-      dwellingInfo: `${pyeong}${areaUnit} / 베란다 ${balconyCount}`,
-      desiredDate: preferredDate,
-      content: `[온라인 무료견적 접수]\n- 고객명: ${customerName.trim()}\n- 서비스: ${serviceType}\n- 면적: ${pyeong}${areaUnit}\n- 베란다: ${balconyCount}\n- 추가서비스: ${additionalServices.length > 0 ? additionalServices.join(", ") : "없음"}\n- 희망시공일: ${preferredDate}\n- 연락처: ${phone}`,
-      status: "신규",
-      assignee: "담당 배정 대기",
-      memo: `온라인 견적신청 폼 자동 접수 (${customerName.trim()}, ${selectedProvince} ${selectedDistrict}, ${pyeong}${areaUnit})`,
-    };
-
-    if (onInquirySubmitted) {
-      onInquirySubmitted(newInquiry);
-    }
-
+    setIsSubmitting(true);
     setErrorMessage("");
-    setIsSubmitted(true);
+
+    try {
+      const payload = {
+        serviceType,
+        customerName: customerName.trim(),
+        phone,
+        region: `${selectedProvince} ${selectedDistrict}`,
+        pyeong: `${pyeong}${areaUnit}`,
+        dwellingInfo: `${pyeong}${areaUnit} / 베란다 ${balconyCount}`,
+        balconyCount,
+        preferredDate,
+        additionalServices,
+        content: `[온라인 무료견적 접수]\n- 고객명: ${customerName.trim()}\n- 서비스: ${serviceType}\n- 면적: ${pyeong}${areaUnit}\n- 베란다: ${balconyCount}\n- 추가서비스: ${additionalServices.length > 0 ? additionalServices.join(", ") : "없음"}\n- 희망시공일: ${preferredDate}\n- 연락처: ${phone}`,
+      };
+
+      const res = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "문의 접수 중 오류가 발생했습니다.");
+      }
+
+      const now = new Date();
+      const formattedReceivedAt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      const newInquiry: InquiryItem = {
+        id: data.id || `inq-${Date.now()}`,
+        receivedAt: formattedReceivedAt,
+        createdAt: now.toISOString().slice(0, 10),
+        customerName: customerName.trim(),
+        phoneNumber: phone,
+        phone: phone,
+        region: `${selectedProvince} ${selectedDistrict}`,
+        service: `${serviceType}${additionalServices.length > 0 ? ` (+${additionalServices.join(", ")})` : ""}`,
+        desiredService: `${serviceType}${additionalServices.length > 0 ? ` (+${additionalServices.join(", ")})` : ""}`,
+        dwellingInfo: `${pyeong}${areaUnit} / 베란다 ${balconyCount}`,
+        desiredDate: preferredDate,
+        content: payload.content,
+        status: "신규" as any,
+        assignee: "담당 배정 대기",
+        memo: `온라인 견적신청 폼 접수 완료 (ID: ${data.id || "N/A"})`,
+      };
+
+      if (onInquirySubmitted) {
+        onInquirySubmitted(newInquiry);
+      }
+
+      setErrorMessage("");
+      setIsSubmitted(true);
+    } catch (err: any) {
+      console.error("Inquiry submission error:", err);
+      setErrorMessage(err.message || "서버 통신 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleResetForm = () => {
@@ -705,9 +745,10 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
               <div>
                 <button
                   type="submit"
-                  className={`w-full ${isModal ? "py-3" : "py-4"} px-6 bg-[#1b589f] hover:bg-[#164883] text-white font-extrabold ${isModal ? "text-sm" : "text-base sm:text-lg"} rounded-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer group`}
+                  disabled={isSubmitting}
+                  className={`w-full ${isModal ? "py-3" : "py-4"} px-6 bg-[#1b589f] hover:bg-[#164883] disabled:bg-slate-400 text-white font-extrabold ${isModal ? "text-sm" : "text-base sm:text-lg"} rounded-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer group`}
                 >
-                  <span>무료 견적 받기</span>
+                  <span>{isSubmitting ? "접수 중..." : "무료 견적 받기"}</span>
                 </button>
               </div>
             </form>
