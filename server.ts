@@ -1,85 +1,184 @@
 import express from "express";
 import { createServer as createViteServer } from "vite";
 import dotenv from "dotenv";
-import { initializeApp, getApps, getApp } from "firebase/app";
-import { getFirestore, collection, addDoc, serverTimestamp } from "firebase/firestore";
 
 dotenv.config();
 
-const firebaseConfig = {
-  apiKey: process.env.VITE_FIREBASE_API_KEY || process.env.FIREBASE_API_KEY,
-  authDomain: process.env.VITE_FIREBASE_AUTH_DOMAIN || process.env.FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.VITE_FIREBASE_PROJECT_ID || process.env.FIREBASE_PROJECT_ID,
-  storageBucket: process.env.VITE_FIREBASE_STORAGE_BUCKET || process.env.FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.VITE_FIREBASE_MESSAGING_SENDER_ID || process.env.FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.VITE_FIREBASE_APP_ID || process.env.FIREBASE_APP_ID,
-};
+// Helper to sign JWT and get Google OAuth2 Access Token using Web Crypto API (Node 18+)
+async function getAccessToken(clientEmail: string, privateKeyPem: string): Promise<string> {
+  const now = Math.floor(Date.now() / 1000);
+  const header = { alg: "RS256", typ: "JWT" };
+  const claimSet = {
+    iss: clientEmail,
+    scope: "https://www.googleapis.com/auth/datastore",
+    aud: "https://oauth2.googleapis.com/token",
+    exp: now + 3600,
+    iat: now,
+  };
 
-const appInstance = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
-const db = getFirestore(appInstance);
+  const base64UrlEncode = (str: string) =>
+    Buffer.from(str).toString("base64").replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+
+  const unsignedJwt =
+    base64UrlEncode(JSON.stringify(header)) +
+    "." +
+    base64UrlEncode(JSON.stringify(claimSet));
+
+  const pemHeader = "-----BEGIN PRIVATE KEY-----";
+  const pemFooter = "-----END PRIVATE KEY-----";
+  let pemContents = privateKeyPem.trim();
+  if (pemContents.startsWith(pemHeader)) {
+    pemContents = pemContents.substring(pemHeader.length);
+  }
+  if (pemContents.endsWith(pemFooter)) {
+    pemContents = pemContents.substring(0, pemContents.length - pemFooter.length);
+  }
+  const binaryDerString = Buffer.from(pemContents.replace(/\s/g, ""), "base64");
+
+  const key = await globalThis.crypto.subtle.importKey(
+    "pkcs8",
+    binaryDerString.buffer,
+    {
+      name: "RSASSA-PKCS1-v1_5",
+      hash: { name: "SHA-256" },
+    },
+    false,
+    ["sign"]
+  );
+
+  const signature = await globalThis.crypto.subtle.sign(
+    "RSASSA-PKCS1-v1_5",
+    key,
+    new TextEncoder().encode(unsignedJwt)
+  );
+
+  const signatureBase64Url = Buffer.from(signature)
+    .toString("base64")
+    .replace(/=/g, "")
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_");
+
+  const signedJwt = unsignedJwt + "." + signatureBase64Url;
+
+  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+      assertion: signedJwt,
+    }),
+  });
+
+  const tokenData = (await tokenRes.json()) as any;
+  if (!tokenRes.ok || !tokenData.access_token) {
+    throw new Error(tokenData.error_description || "Failed to obtain access token");
+  }
+  return tokenData.access_token;
+}
+
+async function saveInquiryToFirestore(env: Record<string, any>, data: any) {
+  const projectId = env.FIREBASE_PROJECT_ID || env.VITE_FIREBASE_PROJECT_ID;
+  const clientEmail = env.FIREBASE_SERVICE_ACCOUNT_EMAIL;
+  const privateKey = env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n");
+
+  if (!projectId || !clientEmail || !privateKey) {
+    throw new Error("Server configuration error: missing service account credentials.");
+  }
+
+  const accessToken = await getAccessToken(clientEmail, privateKey);
+  const nowIso = new Date().toISOString();
+
+  const firestoreDoc = {
+    fields: {
+      customerName: { stringValue: data.customerName.trim() },
+      phone: { stringValue: data.phone },
+      phoneNumber: { stringValue: data.phone },
+      serviceType: { stringValue: data.serviceType },
+      service: { stringValue: data.serviceType },
+      category: { stringValue: "residential" },
+      region: { stringValue: data.region },
+      pyeong: { stringValue: data.pyeong || "" },
+      dwellingInfo: { stringValue: data.dwellingInfo || "" },
+      balconyCount: { stringValue: data.balconyCount || "" },
+      preferredDate: { stringValue: data.preferredDate || "" },
+      additionalServices: {
+        arrayValue: {
+          values: (data.additionalServices || []).map((s: string) => ({ stringValue: s })),
+        },
+      },
+      content: { stringValue: data.content || "" },
+      status: { stringValue: "new" },
+      assignee: { stringValue: "담당 배정 대기" },
+      memo: { stringValue: "온라인 견적신청 폼 접수 완료" },
+      createdAt: { timestampValue: nowIso },
+    },
+  };
+
+  const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/inquiries`;
+
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${accessToken}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(firestoreDoc),
+  });
+
+  const result = (await res.json()) as any;
+  if (!res.ok) {
+    throw new Error(result.error?.message || "Firestore write failed");
+  }
+
+  const nameParts = result.name?.split("/") || [];
+  return nameParts[nameParts.length - 1] || `inq-${Date.now()}`;
+}
 
 async function startServer() {
   const app = express();
   app.use(express.json());
 
-  // API endpoint for inquiries
   app.post("/api/inquiries", async (req, res) => {
     try {
       const data = req.body;
-      
-      // 1. Validate required fields
-      if (!data.customerName || !data.phone || !data.serviceType || !data.region) {
-        return res.status(400).json({ 
-          success: false, 
-          message: "필수 입력 항목(성함, 연락처, 서비스 종류, 지역)이 누락되었습니다." 
-        });
+
+      if (!data.customerName || typeof data.customerName !== "string" || !data.customerName.trim()) {
+        return res.status(400).json({ success: false, message: "고객 성함을 입력해 주세요." });
       }
 
-      // 2. Determine category (residential vs commercial)
-      const commercialServices = ["상가청소", "사무실청소", "매장청소"];
-      const category = commercialServices.includes(data.serviceType) ? "commercial" : "residential";
+      if (!data.phone || typeof data.phone !== "string" || !/^[0-9-]+$/.test(data.phone) || data.phone.replace(/[^0-9]/g, "").length < 10) {
+        return res.status(400).json({ success: false, message: "올바른 연락처 형식을 입력해 주세요." });
+      }
 
-      // 3. Prepare document for Firestore
-      const inquiryDoc = {
-        customerName: data.customerName.trim(),
-        phone: data.phone,
-        phoneNumber: data.phone,
-        serviceType: data.serviceType,
-        service: data.service || data.serviceType,
-        category: category,
-        region: data.region,
-        pyeong: data.pyeong || "",
-        dwellingInfo: data.dwellingInfo || "",
-        balconyCount: data.balconyCount || "",
-        preferredDate: data.preferredDate || "",
-        additionalServices: data.additionalServices || [],
-        content: data.content || "",
-        status: "new",
-        assignee: "담당 배정 대기",
-        memo: data.memo || "온라인 견적신청 폼 자동 접수",
-        createdAt: serverTimestamp(),
-        receivedAt: new Date().toISOString(),
-        clientIp: req.headers["x-forwarded-for"] || req.socket.remoteAddress || "unknown",
-      };
+      const allowedServices = ["입주청소", "이사청소", "거주청소"];
+      if (!data.serviceType || !allowedServices.includes(data.serviceType)) {
+        return res.status(400).json({ success: false, message: "유효한 서비스 종류(입주청소, 이사청소, 거주청소)를 선택해 주세요." });
+      }
 
-      const docRef = await addDoc(collection(db, "inquiries"), inquiryDoc);
+      if (!data.region || !data.region.trim()) {
+        return res.status(400).json({ success: false, message: "시공 지역을 선택해 주세요." });
+      }
+
+      if (!data.preferredDate || !data.preferredDate.trim()) {
+        return res.status(400).json({ success: false, message: "시공 희망 날짜를 선택해 주세요." });
+      }
+
+      const docId = await saveInquiryToFirestore(process.env, data);
 
       return res.status(200).json({
         success: true,
         message: "문의가 성공적으로 접수되었습니다.",
-        id: docRef.id,
+        id: docId,
       });
     } catch (error: any) {
-      console.error("Error saving inquiry to Firestore:", error);
+      console.error("Inquiry submission error:", error?.message || error);
       return res.status(500).json({
         success: false,
         message: "서버 오류로 인해 문의 접수에 실패했습니다. 잠시 후 다시 시도해주세요.",
-        error: error.message,
       });
     }
   });
 
-  // Vite middleware for frontend development
   const vite = await createViteServer({
     server: { middlewareMode: true },
     appType: "spa",
