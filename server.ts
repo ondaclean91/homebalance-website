@@ -89,7 +89,10 @@ async function saveInquiryToFirestore(env: Record<string, any>, data: any) {
   const nowIso = new Date().toISOString();
 
   const formattedService = `${data.serviceType}${data.additionalServices && data.additionalServices.length > 0 ? ` (+${data.additionalServices.join(", ")})` : ""}`;
-  const formattedDwelling = data.dwellingInfo || `${data.pyeong || ""}${data.areaUnit || "평"} / 베란다 ${data.balconyCount || ""}`;
+  const pyeongVal = data.pyeong || "";
+  const unitVal = data.areaUnit || "평";
+  const pyeongWithUnit = pyeongVal ? (pyeongVal.includes(unitVal) ? pyeongVal : `${pyeongVal}${unitVal}`) : "";
+  const formattedDwelling = data.dwellingInfo || (pyeongVal ? `${pyeongWithUnit}${data.balconyCount ? ` / 베란다 ${data.balconyCount}` : ""}` : "");
 
   const firestoreDoc = {
     fields: {
@@ -101,8 +104,11 @@ async function saveInquiryToFirestore(env: Record<string, any>, data: any) {
       desiredService: { stringValue: formattedService },
       category: { stringValue: "residential" },
       region: { stringValue: data.region },
-      pyeong: { stringValue: data.pyeong || "" },
-      areaUnit: { stringValue: data.areaUnit || "평" },
+      pyeong: { stringValue: pyeongWithUnit || pyeongVal },
+      pyeongNumber: { stringValue: pyeongVal },
+      areaUnit: { stringValue: unitVal },
+      area: { stringValue: pyeongWithUnit },
+      size: { stringValue: pyeongWithUnit },
       dwellingInfo: { stringValue: formattedDwelling },
       balconyCount: { stringValue: data.balconyCount || "" },
       preferredDate: { stringValue: data.preferredDate || "" },
