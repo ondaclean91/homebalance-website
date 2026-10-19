@@ -97,7 +97,7 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
   const [serviceType, setServiceType] = useState<string>("");
   const [customerName, setCustomerName] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
-  const [selectedProvince, setSelectedProvince] = useState<string>("서울특별시");
+  const [selectedProvince, setSelectedProvince] = useState<string>("");
   const [selectedDistrict, setSelectedDistrict] = useState<string>("");
   const [pyeong, setPyeong] = useState<string>("");
   const [areaUnit, setAreaUnit] = useState<"평" | "㎡">("평");
@@ -306,7 +306,7 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
     setIsSubmitted(false);
     setCustomerName("");
     setPhone("");
-    setSelectedProvince("서울특별시");
+    setSelectedProvince("");
     setSelectedDistrict("");
     setPyeong("");
     setAreaUnit("평");
