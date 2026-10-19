@@ -88,19 +88,25 @@ async function saveInquiryToFirestore(env: Record<string, any>, data: any) {
   const accessToken = await getAccessToken(clientEmail, privateKey);
   const nowIso = new Date().toISOString();
 
+  const formattedService = `${data.serviceType}${data.additionalServices && data.additionalServices.length > 0 ? ` (+${data.additionalServices.join(", ")})` : ""}`;
+  const formattedDwelling = data.dwellingInfo || `${data.pyeong || ""}${data.areaUnit || "평"} / 베란다 ${data.balconyCount || ""}`;
+
   const firestoreDoc = {
     fields: {
       customerName: { stringValue: data.customerName.trim() },
       phone: { stringValue: data.phone },
       phoneNumber: { stringValue: data.phone },
       serviceType: { stringValue: data.serviceType },
-      service: { stringValue: data.serviceType },
+      service: { stringValue: formattedService },
+      desiredService: { stringValue: formattedService },
       category: { stringValue: "residential" },
       region: { stringValue: data.region },
       pyeong: { stringValue: data.pyeong || "" },
-      dwellingInfo: { stringValue: data.dwellingInfo || "" },
+      areaUnit: { stringValue: data.areaUnit || "평" },
+      dwellingInfo: { stringValue: formattedDwelling },
       balconyCount: { stringValue: data.balconyCount || "" },
       preferredDate: { stringValue: data.preferredDate || "" },
+      desiredDate: { stringValue: data.preferredDate || data.desiredDate || "" },
       additionalServices: {
         arrayValue: {
           values: (data.additionalServices || []).map((s: string) => ({ stringValue: s })),
