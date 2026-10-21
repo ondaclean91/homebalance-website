@@ -238,6 +238,7 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
       return;
     }
 
+    const t0 = performance.now();
     setIsSubmitting(true);
     setErrorMessage("");
 
@@ -257,11 +258,14 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
         content: `[온라인 무료견적 접수]\n- 고객명: ${customerName.trim()}\n- 서비스: ${serviceType}\n- 면적: ${pyeong}${areaUnit}\n- 베란다: ${balconyCount}\n- 추가서비스: ${additionalServices.length > 0 ? additionalServices.join(", ") : "없음"}\n- 희망시공일: ${preferredDate}\n- 연락처: ${phone}`,
       };
 
+      const t1 = performance.now();
       const res = await fetch("/api/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+
+      const t2 = performance.now();
 
       const data = await res.json();
 
@@ -296,6 +300,8 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
 
       setErrorMessage("");
       setIsSubmitted(true);
+      const t3 = performance.now();
+      console.log(`[Client Performance] Click to request start: ${(t1 - t0).toFixed(2)}ms, Network request duration: ${(t2 - t1).toFixed(2)}ms, Response parse & render success modal: ${(t3 - t2).toFixed(2)}ms, Total client time: ${(t3 - t0).toFixed(2)}ms`);
     } catch (err: any) {
       console.error("Inquiry submission error:", err);
       setErrorMessage(err.message || "서버 통신 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.");

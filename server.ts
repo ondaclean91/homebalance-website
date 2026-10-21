@@ -6,7 +6,8 @@ dotenv.config();
 
 // Helper to sign JWT and get Google OAuth2 Access Token using Web Crypto API (Node 18+)
 async function getAccessToken(clientEmail: string, privateKeyPem: string): Promise<string> {
-  const now = Math.floor(Date.now() / 1000);
+  const t0 = Date.now();
+  const now = Math.floor(t0 / 1000);
   const header = { alg: "RS256", typ: "JWT" };
   const claimSet = {
     iss: clientEmail,
@@ -60,6 +61,7 @@ async function getAccessToken(clientEmail: string, privateKeyPem: string): Promi
 
   const signedJwt = unsignedJwt + "." + signatureBase64Url;
 
+  const t1 = Date.now();
   const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -69,14 +71,17 @@ async function getAccessToken(clientEmail: string, privateKeyPem: string): Promi
     }),
   });
 
+  const t2 = Date.now();
   const tokenData = (await tokenRes.json()) as any;
   if (!tokenRes.ok || !tokenData.access_token) {
     throw new Error(tokenData.error_description || "Failed to obtain access token");
   }
+  console.log(`[Server Timing] JWT sign: ${t1 - t0}ms, Google OAuth token fetch network roundtrip: ${t2 - t1}ms`);
   return tokenData.access_token;
 }
 
 async function saveInquiryToFirestore(env: Record<string, any>, data: any) {
+  const tStart = Date.now();
   const projectId = env.FIREBASE_PROJECT_ID || env.VITE_FIREBASE_PROJECT_ID;
   const clientEmail = env.FIREBASE_SERVICE_ACCOUNT_EMAIL;
   const privateKey = env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n");
@@ -85,7 +90,10 @@ async function saveInquiryToFirestore(env: Record<string, any>, data: any) {
     throw new Error("Server configuration error: missing service account credentials.");
   }
 
+  const tAuthStart = Date.now();
   const accessToken = await getAccessToken(clientEmail, privateKey);
+  const tAuthEnd = Date.now();
+
   const nowIso = new Date().toISOString();
 
   const formattedService = `${data.serviceType}${data.additionalServices && data.additionalServices.length > 0 ? ` (+${data.additionalServices.join(", ")})` : ""}`;
@@ -128,6 +136,7 @@ async function saveInquiryToFirestore(env: Record<string, any>, data: any) {
 
   const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/inquiries`;
 
+  const tFsStart = Date.now();
   const res = await fetch(url, {
     method: "POST",
     headers: {
@@ -137,13 +146,16 @@ async function saveInquiryToFirestore(env: Record<string, any>, data: any) {
     body: JSON.stringify(firestoreDoc),
   });
 
+  const tFsEnd = Date.now();
   const result = (await res.json()) as any;
   if (!res.ok) {
     throw new Error(result.error?.message || "Firestore write failed");
   }
 
   const nameParts = result.name?.split("/") || [];
-  return nameParts[nameParts.length - 1] || `inq-${Date.now()}`;
+  const docId = nameParts[nameParts.length - 1] || `inq-${Date.now()}`;
+  console.log(`[Server Timing] Auth total: ${tAuthEnd - tAuthStart}ms, Firestore REST API write network roundtrip: ${tFsEnd - tFsStart}ms, Total server processing: ${tFsEnd - tStart}ms`);
+  return docId;
 }
 
 async function startServer() {
@@ -151,6 +163,7 @@ async function startServer() {
   app.use(express.json());
 
   app.post("/api/inquiries", async (req, res) => {
+    const tRequestStart = Date.now();
     try {
       const data = req.body;
 
@@ -176,6 +189,8 @@ async function startServer() {
       }
 
       const docId = await saveInquiryToFirestore(process.env, data);
+      const tTotal = Date.now() - tRequestStart;
+      console.log(`[Server Timing] Total request lifecycle time: ${tTotal}ms`);
 
       return res.status(200).json({
         success: true,
