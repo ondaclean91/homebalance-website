@@ -6,8 +6,8 @@
  * 이 번호 하나만 수정하면 사이트 전체의 모든 전화 연결(tel:) 및 노출 번호가 일괄 변경됩니다.
  */
 
-export const PHONE_NUMBER = "1544-7892";
-export const PHONE_RAW = "15447892";
+export const PHONE_NUMBER = "1666-4639";
+export const PHONE_RAW = "16664639";
 export const PHONE_TEL_LINK = `tel:${PHONE_NUMBER}`;
 
 export const SITE_CONFIG = {

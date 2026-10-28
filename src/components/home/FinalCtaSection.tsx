@@ -7,7 +7,7 @@ export const FinalCtaSection: React.FC = () => {
   return (
     <section
       id="home-final-cta-section"
-      className="py-24 bg-[#f0f6fc] text-slate-900 relative overflow-hidden"
+      className="py-24 bg-[#f0f6fc] text-slate-900 relative overflow-visible"
     >
       <div className="w-full px-4 sm:px-10 lg:px-16 relative z-10">
         <div className="text-center space-y-6">
@@ -22,6 +22,7 @@ export const FinalCtaSection: React.FC = () => {
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <button
+              id="original-quote-btn"
               onClick={() => {
                 setIsModalOpen(true);
               }}
@@ -38,4 +39,3 @@ export const FinalCtaSection: React.FC = () => {
     </section>
   );
 };
-

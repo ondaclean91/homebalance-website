@@ -5,6 +5,7 @@ import { INITIAL_REVIEWS } from "./data/reviews";
 import { Header } from "./components/common/Header";
 import { Footer } from "./components/common/Footer";
 import { MobileFloatingCall } from "./components/common/MobileFloatingCall";
+import { FloatingQuoteButton } from "./components/common/FloatingQuoteButton";
 
 // Pages
 import { HomePage } from "./pages/HomePage";
@@ -83,6 +84,9 @@ export default function App() {
 
       {/* Persistent Corporate Footer */}
       <Footer onNavigate={handleNavigate} />
+
+      {/* Scroll-triggered Floating Quote Button */}
+      <FloatingQuoteButton />
 
       {/* Mobile Sticky Floating Call Bar (Always visible on mobile/tablet) */}
       <MobileFloatingCall />

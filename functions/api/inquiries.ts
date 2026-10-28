@@ -200,6 +200,7 @@ export async function onRequestPost(context: { request: Request; env: Record<str
     }
 
     const docId = await saveInquiryToFirestore(env, data);
+    await sendRealtimeNotification(env, docId);
     const tTotal = Date.now() - tRequestStart;
     console.log(`[Server Timing] Total request lifecycle time: ${tTotal}ms`);
 
@@ -220,5 +221,29 @@ export async function onRequestPost(context: { request: Request; env: Record<str
       status: 500,
       headers: { "Content-Type": "application/json" },
     });
+  }
+}
+
+async function sendRealtimeNotification(env: Record<string, string>, inquiryId: string) {
+  const secret = env.PUBLISH_SECRET;
+  if (!secret) return;
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 3000);
+
+  try {
+    await fetch("https://homebalance-realtime.ondaclean91.workers.dev/publish", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${secret}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ type: "NEW_INQUIRY", id: inquiryId }),
+      signal: controller.signal,
+    });
+  } catch (e) {
+    console.error("Realtime notification error");
+  } finally {
+    clearTimeout(timeout);
   }
 }

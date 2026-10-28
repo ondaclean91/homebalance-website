@@ -86,7 +86,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </a>
                 {/* Instagram */}
                 <a
-                  href="https://instagram.com"
+                  href="https://instagram.com/homebalance__"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="홈밸런스 인스타그램"
@@ -114,7 +114,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </a>
                 {/* KakaoTalk */}
                 <a
-                  href="https://pf.kakao.com"
+                  href="http://pf.kakao.com/_IiRmX/chat"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="홈밸런스 카카오톡 채널"
