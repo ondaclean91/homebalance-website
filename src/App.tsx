@@ -16,9 +16,25 @@ import { ElasticCoatPage } from "./pages/ElasticCoatPage";
 import { ReviewsPage } from "./pages/ReviewsPage";
 import { FaqPage } from "./pages/FaqPage";
 
+
+declare global {
+  interface Window {
+    gtag: (type: string, id: string, config?: any) => void;
+  }
+}
+
 export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    if (window.gtag) {
+      window.gtag('config', 'G-CHDW4DBMK5', {
+        page_path: location.pathname
+      });
+    }
+  }, [location]);
+
   const currentPage = (location.pathname.substring(1) || "home") as PageId;
   const [cleaningSubId, setCleaningSubId] = useState<string | undefined>(undefined);
   
