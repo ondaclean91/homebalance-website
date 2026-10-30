@@ -92,7 +92,7 @@ export const ProcessSection: React.FC = () => {
         </div>
 
         {/* Mobile & Tablet Vertical Timeline */}
-        <div className="lg:hidden relative border-l-2 border-sky-200 ml-4 pl-6 space-y-8">
+        <div className="lg:hidden space-y-6">
           {steps.map((s, index) => {
             const IconComponent = s.icon;
             return (
