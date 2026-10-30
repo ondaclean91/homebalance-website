@@ -65,33 +65,26 @@ export const ProcessSection: React.FC = () => {
         {/* Desktop Horizontal Process (hidden on small/medium screens) */}
         <div className="hidden lg:grid grid-cols-5 gap-4 relative">
           {/* Subtle connecting line behind cards */}
-          <div className="absolute top-1/4 left-8 right-8 h-0.5 bg-sky-200 -z-0" />
+
 
           {steps.map((s, index) => {
             const IconComponent = s.icon;
             return (
               <motion.div
                 key={s.num}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: -50 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.7, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="relative z-10 bg-[#f8fbfe] border border-sky-200/70 rounded-sm p-5 hover:border-sky-300 hover:shadow-md transition-all duration-200 flex flex-col justify-between hover-card-lift"
+                transition={{ duration: 0.7, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
+                className="relative z-10 bg-[#f8fbfe] border border-sky-200/70 rounded-sm p-6 hover:border-sky-300 hover:shadow-md transition-all duration-200 flex flex-col items-center justify-between hover-card-lift text-center"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xl font-mono font-bold text-[#1b589f]">
-                      {s.num}
-                    </span>
+                <div className="w-full flex flex-col items-center">
+                  <div className="w-full h-48 mb-4 flex items-center justify-center">
+                    <img src={`/pro-${parseInt(s.num)}.webp`} alt={s.title} className="w-full h-full object-contain" />
                   </div>
-
-                  <h3 className="text-sm font-bold text-slate-900 mb-2">
+                  <h3 className="text-base font-bold text-slate-900 text-center">
                     {s.title}
                   </h3>
-
-                  <p className="text-xs text-slate-700 font-medium leading-relaxed">
-                    {s.desc}
-                  </p>
                 </div>
               </motion.div>
             );
@@ -111,21 +104,15 @@ export const ProcessSection: React.FC = () => {
                 transition={{ duration: 0.6, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="relative group"
               >
-                {/* Timeline node */}
-                <div className="absolute -left-[35px] top-0 w-8 h-8 rounded-full bg-[#1b589f] text-white flex items-center justify-center font-mono text-xs font-bold shadow-md">
-                  {s.num}
-                </div>
-
-                <div className="bg-[#f8fbfe] border border-sky-200/70 rounded-sm p-5">
-                  <div className="mb-2">
-                    <h3 className="text-base font-bold text-slate-900">
+                <div className="bg-[#f8fbfe] border border-sky-200/70 rounded-sm p-6 flex flex-col items-center gap-4 text-center">
+                  <div className="w-full h-48 flex items-center justify-center">
+                    <img src={`/pro-${parseInt(s.num)}.webp`} alt={s.title} className="w-full h-full object-contain" />
+                  </div>
+                  <div className="w-full flex flex-col items-center">
+                    <h3 className="text-base font-bold text-slate-900 text-center">
                       {s.title}
                     </h3>
                   </div>
-
-                  <p className="text-xs text-slate-700 font-medium leading-relaxed">
-                    {s.desc}
-                  </p>
                 </div>
               </motion.div>
             );

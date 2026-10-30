@@ -75,13 +75,7 @@ export const OurServicesSection: React.FC<OurServicesSectionProps> = ({
     >
       <div className="w-full px-4 sm:px-10 lg:px-16">
         {/* Section Top Title */}
-        <div className="mb-12 text-center">
-          <div>
-            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-              홈밸런스 핵심 서비스
-            </h2>
-          </div>
-        </div>
+
 
         {/* 3 Large Project-style Architectural Cards in a Single Row */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -97,47 +91,29 @@ export const OurServicesSection: React.FC<OurServicesSectionProps> = ({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-20px" }}
                 transition={{ duration: 0.6, delay: index * 0.15, ease: "linear" }}
-                className="group border border-sky-200/70 rounded-none p-6 hover:border-sky-300 hover:shadow-lg transition-all duration-300 bg-[#f8fbfe] flex flex-col justify-between hover-card-lift"
+                onClick={() => onNavigate(srv.pageTarget)}
+                className="group border border-sky-200/70 rounded-none p-6 hover:border-sky-300 hover:shadow-lg transition-all duration-300 bg-[#f8fbfe] flex flex-col justify-between hover-card-lift cursor-pointer"
               >
                 <div className="space-y-5">
+
+
                   {/* Image Column */}
                   <div className="-mx-6 -mt-6 overflow-hidden hover-image-zoom aspect-16/10">
                     <img
-                      src={index === 0 ? "/a-1.webp" : index === 1 ? "/a-2.webp" : "/a-3.webp"}
+                      src={index === 0 ? "/homecl.webp" : index === 1 ? "/gr.webp" : "/el.webp"}
                       alt={srv.title}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain p-4"
                     />
                   </div>
 
                   {/* Text Column */}
                   <div className="space-y-3">
-                    <div className="flex items-center gap-3">
-                      <span className="text-xl font-mono font-bold text-[#1b589f]">
-                        {srv.number}
-                      </span>
-                    </div>
-
                     <div>
-                      <h3 className="text-xl font-bold tracking-tight text-slate-900 mb-1.5 line-clamp-1">
+                      <h3 className="text-xl font-bold tracking-tight text-slate-900 mb-1.5 line-clamp-1 text-center">
                         {srv.title}
                       </h3>
-                      <p className="text-xs font-semibold text-[#1b589f] line-clamp-2">
-                        {srv.subtitle}
-                      </p>
                     </div>
                   </div>
-                </div>
-
-                {/* Detail Link Text */}
-                <div className="pt-5 mt-5 border-t border-sky-100 flex items-center justify-between">
-                  <button
-                    id={`service-detail-btn-${srv.code.toLowerCase()}`}
-                    onClick={() => onNavigate(srv.pageTarget)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1b589f] hover:text-[#15467e] transition-colors cursor-pointer group/link"
-                  >
-                    <span>서비스 상세보기</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
-                  </button>
                 </div>
               </motion.article>
             );

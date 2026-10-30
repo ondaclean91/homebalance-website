@@ -23,7 +23,7 @@ export const StatsSection: React.FC = () => {
       value: 98,
       suffix: "%",
       description: "엄격한 품질 검수와 사후관리 보장",
-      icon: <img src="/ic-1.webp" alt="고객 만족도 아이콘" className="w-full h-full object-contain" />,
+      icon: <img src="/ic-1.webp" alt="고객 만족도 아이콘" className="w-32 h-32 object-contain" />,
     },
     {
       id: "projects",
@@ -31,7 +31,7 @@ export const StatsSection: React.FC = () => {
       value: 26572,
       suffix: "+",
       description: "다양한 주거 형태별 풍부한 시공 노하우",
-      icon: <img src="/ic-2.webp" alt="누적 작업 건수 아이콘" className="w-full h-full object-contain" />,
+      icon: <img src="/ic-2.webp" alt="누적 작업 건수 아이콘" className="w-32 h-32 object-contain" />,
     },
     {
       id: "direct",
@@ -39,7 +39,7 @@ export const StatsSection: React.FC = () => {
       value: 100,
       suffix: "%",
       description: "외주 없는 본사 소속 전문 마스터 팀 투입",
-      icon: <img src="/ic-3.webp" alt="직영 전담제 아이콘" className="w-full h-full object-contain" />,
+      icon: <img src="/ic-3.webp" alt="직영 전담제 아이콘" className="w-32 h-32 object-contain" />,
     },
   ];
 
@@ -50,17 +50,17 @@ export const StatsSection: React.FC = () => {
       className="py-24 bg-[#f0f6fc] text-slate-900 overflow-hidden"
     >
       <div className="w-full px-4 sm:px-10 lg:px-16 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 text-center">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 text-center">
           {stats.map((stat, index) => (
             <motion.div
               key={stat.id}
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: index * 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col items-center justify-between text-center p-4"
+              className="flex flex-col items-center justify-between text-center p-8"
             >
               <div>
-                <div className="w-20 h-20 mb-4 mx-auto">
+                <div className="w-32 h-32 mb-6 mx-auto">
                   {stat.icon}
                 </div>
                 <h3 className="text-sm font-bold uppercase tracking-wider text-[#1b589f] mb-1">

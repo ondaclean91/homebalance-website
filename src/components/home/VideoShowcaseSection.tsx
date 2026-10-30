@@ -14,7 +14,7 @@ export const VideoShowcaseSection: React.FC<VideoShowcaseSectionProps> = ({
   return (
     <section
       id="home-video-section"
-      className="py-24 bg-[#f0f6fc] text-slate-900 overflow-hidden relative"
+      className="pt-6 pb-24 bg-[#f0f6fc] text-slate-900 overflow-hidden relative"
     >
       {/* Background glow accents */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-sky-200/50 rounded-full blur-3xl pointer-events-none" />
