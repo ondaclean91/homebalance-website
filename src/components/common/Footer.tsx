@@ -65,6 +65,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     </button>
                   </li>
                 </ul>
+
+                {/* Business Info */}
+                <div className="mt-4 pt-4 border-t border-white/10 text-xs text-blue-300 leading-relaxed space-y-1">
+                  <p><strong className="text-blue-100 font-medium">상호명 :</strong> 주식회사 홈밸런스</p>
+                  <p><strong className="text-blue-100 font-medium">대표자명 :</strong> 정석환, 오형석</p>
+                  <p><strong className="text-blue-100 font-medium">사업자등록번호 :</strong> 380-81-03372</p>
+                  <p><strong className="text-blue-100 font-medium">사업장 소재지 :</strong> 서울특별시 강북구 노해로 11, 9층 901호</p>
+                  <p><strong className="text-blue-100 font-medium">대표번호 :</strong> 1666-4639</p>
+                </div>
               </div>
             </div>
 
