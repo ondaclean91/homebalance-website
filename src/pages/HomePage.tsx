@@ -1,5 +1,6 @@
 import React from "react";
 import { HeroSection } from "../components/home/HeroSection";
+import { CustomBanner } from "../components/home/CustomBanner";
 import { VideoShowcaseSection } from "../components/home/VideoShowcaseSection";
 import { OurServicesSection } from "../components/home/OurServicesSection";
 import { StatsSection } from "../components/home/StatsSection";
@@ -21,6 +22,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <main id="home-page-content" className="w-full">
       <HeroSection />
+      <CustomBanner onNavigate={onNavigate} />
       <OurServicesSection onNavigate={onNavigate} />
       <VideoShowcaseSection />
       <StatsSection />

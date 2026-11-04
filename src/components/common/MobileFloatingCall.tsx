@@ -20,7 +20,7 @@ export const MobileFloatingCall: React.FC = () => {
             aria-label={`전화 상담 연결 ${PHONE_NUMBER}`}
           >
             <Phone className="w-3.5 h-3.5 text-[#1b589f] animate-pulse" />
-            <span>전화 상담</span>
+            <span>전화 상담 1666-4639</span>
           </a>
           <button
             onClick={() => setIsModalOpen(true)}

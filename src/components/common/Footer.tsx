@@ -103,7 +103,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </a>
                 {/* YouTube */}
                 <a
-                  href="https://youtube.com"
+                  href="https://www.youtube.com/@%ED%99%88%EB%B0%B8%EB%9F%B0%EC%8A%A4-y5i"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="홈밸런스 유튜브"

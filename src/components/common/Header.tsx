@@ -206,7 +206,7 @@ export const Header: React.FC<HeaderProps> = ({
                 title={`전화 연결: ${PHONE_NUMBER}`}
               >
                 <Phone className={`w-3.5 h-3.5 group-hover:scale-110 transition-transform ${isLightMode ? "text-white" : "text-[#1b589f]"}`} />
-                <span>전화 상담</span>
+                <span>전화 상담 1666-4639</span>
               </a>
             </div>
 
@@ -214,11 +214,12 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="flex sm:hidden items-center gap-2">
               <a
                 href={PHONE_TEL_LINK}
-                className={`p-2 rounded ${isLightMode ? "bg-[#1b589f] text-white" : "bg-white text-[#1b589f]"}`}
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm text-xs font-bold ${isLightMode ? "bg-[#1b589f] text-white" : "bg-white text-[#1b589f]"}`}
                 aria-label="전화 연결"
                 title={PHONE_NUMBER}
               >
-                <Phone className="w-4 h-4" />
+                <Phone className="w-3.5 h-3.5" />
+                <span>1666-4639</span>
               </a>
               <button
                 id="mobile-menu-toggle"
