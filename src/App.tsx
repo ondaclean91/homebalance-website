@@ -6,6 +6,7 @@ import { Header } from "./components/common/Header";
 import { Footer } from "./components/common/Footer";
 import { MobileFloatingCall } from "./components/common/MobileFloatingCall";
 import { FloatingQuoteButton } from "./components/common/FloatingQuoteButton";
+import { CustomBanner } from "./components/home/CustomBanner";
 
 // Pages
 import { HomePage } from "./pages/HomePage";
@@ -97,6 +98,9 @@ export default function App() {
           <Route path="/faq" element={<FaqPage />} />
         </Routes>
       </div>
+
+      {/* Persistent Global Floating Custom Banner */}
+      <CustomBanner onNavigate={handleNavigate} />
 
       {/* Persistent Corporate Footer */}
       <Footer onNavigate={handleNavigate} />

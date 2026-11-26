@@ -22,7 +22,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <main id="home-page-content" className="w-full">
       <HeroSection />
-      <CustomBanner onNavigate={onNavigate} />
       <OurServicesSection onNavigate={onNavigate} />
       <VideoShowcaseSection />
       <StatsSection />
