@@ -255,6 +255,7 @@ export const CleaningQuoteFormSection: React.FC<CleaningQuoteFormSectionProps> =
         preferredDate,
         desiredDate: preferredDate,
         additionalServices,
+        source: (() => { try { return sessionStorage.getItem('hb_src') || ''; } catch { return ''; } })(),
         content: `[온라인 무료견적 접수]\n- 고객명: ${customerName.trim()}\n- 서비스: ${serviceType}\n- 면적: ${pyeong}${areaUnit}\n- 베란다: ${balconyCount}\n- 추가서비스: ${additionalServices.length > 0 ? additionalServices.join(", ") : "없음"}\n- 희망시공일: ${preferredDate}\n- 연락처: ${phone}`,
       };
 

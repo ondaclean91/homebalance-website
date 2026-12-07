@@ -2,7 +2,7 @@
 // 고객 문의는 대시보드 한 곳에만 저장됩니다. (파이어베이스 사용 안 함)
 const DASHBOARD_URL_DEFAULT = 'https://talktalk-inbox-production.up.railway.app/webhook/lead/hb-home/eZrx7yEYWd0vOeZw';
 
-async function sendToDashboard(env: any, clientIp: string, fields: { label: string; value: string }[]): Promise<{ ok: boolean; id?: number | null; duplicate?: boolean }> {
+async function sendToDashboard(env: any, clientIp: string, form: string, fields: { label: string; value: string }[]): Promise<{ ok: boolean; id?: number | null; duplicate?: boolean }> {
   const url = env?.DASHBOARD_WEBHOOK_URL || DASHBOARD_URL_DEFAULT;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
@@ -10,7 +10,7 @@ async function sendToDashboard(env: any, clientIp: string, fields: { label: stri
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Customer-IP': clientIp || '' },
-      body: JSON.stringify({ form: '홈페이지 견적(네이버 광고)', page: 'https://홈밸런스.com', fields: fields.filter(f => f.value) }),
+      body: JSON.stringify({ form, page: 'https://홈밸런스.com', fields: fields.filter(f => f.value) }),
       signal: controller.signal,
     });
     const body = (await res.json().catch(() => ({}))) as any;
@@ -72,7 +72,8 @@ export async function onRequestPost(context: { request: Request; env: Record<str
     const clientIp = context.request.headers.get('CF-Connecting-IP') || '';
     const pyeongVal = String(data.pyeong || '');
     const unitVal = data.areaUnit || '평';
-    const saved = await sendToDashboard(env, clientIp, [
+    const form = data.source === 'insta' ? '인스타 견적' : '홈페이지 견적(네이버 광고)';
+    const saved = await sendToDashboard(env, clientIp, form, [
       { label: '이름', value: String(data.customerName || '').trim() },
       { label: '연락처', value: String(data.phone || '') },
       { label: '지역', value: String(data.region || '') },
