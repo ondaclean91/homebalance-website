@@ -1,160 +1,30 @@
-// Helper to sign JWT and get Google OAuth2 Access Token using Web Crypto API
-async function getAccessToken(clientEmail: string, privateKeyPem: string): Promise<string> {
-  const t0 = Date.now();
-  const now = Math.floor(t0 / 1000);
-  const header = { alg: "RS256", typ: "JWT" };
-  const claimSet = {
-    iss: clientEmail,
-    scope: "https://www.googleapis.com/auth/datastore",
-    aud: "https://oauth2.googleapis.com/token",
-    exp: now + 3600,
-    iat: now,
-  };
+// ── 문의 저장: 문의 통합 대시보드(Railway)로 전송 ──
+// 고객 문의는 대시보드 한 곳에만 저장됩니다. (파이어베이스 사용 안 함)
+const DASHBOARD_URL_DEFAULT = 'https://talktalk-inbox-production.up.railway.app/webhook/lead/hb-home/eZrx7yEYWd0vOeZw';
 
-  const base64UrlEncode = (str: string) =>
-    btoa(str).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
-
-  const unsignedJwt =
-    base64UrlEncode(JSON.stringify(header)) +
-    "." +
-    base64UrlEncode(JSON.stringify(claimSet));
-
-  const pemHeader = "-----BEGIN PRIVATE KEY-----";
-  const pemFooter = "-----END PRIVATE KEY-----";
-  let pemContents = privateKeyPem.trim();
-  if (pemContents.startsWith(pemHeader)) {
-    pemContents = pemContents.substring(pemHeader.length);
+async function sendToDashboard(env: any, clientIp: string, fields: { label: string; value: string }[]): Promise<{ ok: boolean; id?: number | null; duplicate?: boolean }> {
+  const url = env?.DASHBOARD_WEBHOOK_URL || DASHBOARD_URL_DEFAULT;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Customer-IP': clientIp || '' },
+      body: JSON.stringify({ form: '홈페이지 견적(네이버 광고)', page: 'https://홈밸런스.com', fields: fields.filter(f => f.value) }),
+      signal: controller.signal,
+    });
+    const body = (await res.json().catch(() => ({}))) as any;
+    if (!res.ok || !body.ok) {
+      console.error('Dashboard save failed:', res.status, body?.reason || '');
+      return { ok: false };
+    }
+    return { ok: true, id: body.id ?? null, duplicate: !!body.duplicate };
+  } catch (e: any) {
+    console.error('Dashboard save exception:', e?.message || e);
+    return { ok: false };
+  } finally {
+    clearTimeout(timer);
   }
-  if (pemContents.endsWith(pemFooter)) {
-    pemContents = pemContents.substring(0, pemContents.length - pemFooter.length);
-  }
-  const binaryDerString = atob(pemContents.replace(/\s/g, ""));
-  const binaryDer = new Uint8Array(binaryDerString.length);
-  for (let i = 0; i < binaryDerString.length; i++) {
-    binaryDer[i] = binaryDerString.charCodeAt(i);
-  }
-
-  const key = await crypto.subtle.importKey(
-    "pkcs8",
-    binaryDer.buffer,
-    {
-      name: "RSASSA-PKCS1-v1_5",
-      hash: { name: "SHA-256" },
-    },
-    false,
-    ["sign"]
-  );
-
-  const signature = await crypto.subtle.sign(
-    "RSASSA-PKCS1-v1_5",
-    key,
-    new TextEncoder().encode(unsignedJwt)
-  );
-
-  const signatureBase64Url = btoa(
-    String.fromCharCode(...new Uint8Array(signature))
-  )
-    .replace(/=/g, "")
-    .replace(/\+/g, "-")
-    .replace(/\//g, "_");
-
-  const signedJwt = unsignedJwt + "." + signatureBase64Url;
-
-  const t1 = Date.now();
-  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-      assertion: signedJwt,
-    }),
-  });
-
-  const t2 = Date.now();
-  const tokenData = (await tokenRes.json()) as any;
-  if (!tokenRes.ok || !tokenData.access_token) {
-    throw new Error(tokenData.error_description || "Failed to obtain access token");
-  }
-  console.log(`[Server Timing] JWT sign: ${t1 - t0}ms, Google OAuth token fetch network roundtrip: ${t2 - t1}ms`);
-  return tokenData.access_token;
-}
-
-async function saveInquiryToFirestore(env: Record<string, string>, data: any) {
-  const tStart = Date.now();
-  const projectId = env.FIREBASE_PROJECT_ID || env.VITE_FIREBASE_PROJECT_ID;
-  const clientEmail = env.FIREBASE_SERVICE_ACCOUNT_EMAIL;
-  const privateKey = env.FIREBASE_PRIVATE_KEY?.replace(/\\n/g, "\n");
-
-  if (!projectId || !clientEmail || !privateKey) {
-    throw new Error("Server configuration error: missing service account credentials.");
-  }
-
-  const tAuthStart = Date.now();
-  const accessToken = await getAccessToken(clientEmail, privateKey);
-  const tAuthEnd = Date.now();
-
-  const nowIso = new Date().toISOString();
-
-  const formattedService = `${data.serviceType}${data.additionalServices && data.additionalServices.length > 0 ? ` (+${data.additionalServices.join(", ")})` : ""}`;
-  const pyeongVal = data.pyeong || "";
-  const unitVal = data.areaUnit || "평";
-  const pyeongWithUnit = pyeongVal ? (pyeongVal.includes(unitVal) ? pyeongVal : `${pyeongVal}${unitVal}`) : "";
-  const formattedDwelling = data.dwellingInfo || (pyeongVal ? `${pyeongWithUnit}${data.balconyCount ? ` / 베란다 ${data.balconyCount}` : ""}` : "");
-
-  const firestoreDoc = {
-    fields: {
-      customerName: { stringValue: data.customerName.trim() },
-      phone: { stringValue: data.phone },
-      phoneNumber: { stringValue: data.phone },
-      serviceType: { stringValue: data.serviceType },
-      service: { stringValue: formattedService },
-      desiredService: { stringValue: formattedService },
-      category: { stringValue: "residential" },
-      region: { stringValue: data.region },
-      pyeong: { stringValue: pyeongWithUnit || pyeongVal },
-      pyeongNumber: { stringValue: pyeongVal },
-      areaUnit: { stringValue: unitVal },
-      area: { stringValue: pyeongWithUnit },
-      size: { stringValue: pyeongWithUnit },
-      dwellingInfo: { stringValue: formattedDwelling },
-      balconyCount: { stringValue: data.balconyCount || "" },
-      preferredDate: { stringValue: data.preferredDate || "" },
-      desiredDate: { stringValue: data.preferredDate || data.desiredDate || "" },
-      additionalServices: {
-        arrayValue: {
-          values: (data.additionalServices || []).map((s: string) => ({ stringValue: s })),
-        },
-      },
-      content: { stringValue: data.content || "" },
-      status: { stringValue: "new" },
-      assignee: { stringValue: "담당 배정 대기" },
-      memo: { stringValue: "온라인 견적신청 폼 접수 완료" },
-      createdAt: { timestampValue: nowIso },
-    },
-  };
-
-  const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/inquiries`;
-
-  const tFsStart = Date.now();
-  const res = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Authorization": `Bearer ${accessToken}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(firestoreDoc),
-  });
-
-  const tFsEnd = Date.now();
-  const result = (await res.json()) as any;
-  if (!res.ok) {
-    throw new Error(result.error?.message || "Firestore write failed");
-  }
-
-  const nameParts = result.name?.split("/") || [];
-  const docId = nameParts[nameParts.length - 1] || `inq-${Date.now()}`;
-  console.log(`[Server Timing] Auth total: ${tAuthEnd - tAuthStart}ms, Firestore REST API write network roundtrip: ${tFsEnd - tFsStart}ms, Total server processing: ${tFsEnd - tStart}ms`);
-  return docId;
 }
 
 export async function onRequestPost(context: { request: Request; env: Record<string, string> }) {
@@ -199,8 +69,23 @@ export async function onRequestPost(context: { request: Request; env: Record<str
       });
     }
 
-    const docId = await saveInquiryToFirestore(env, data);
-    await sendRealtimeNotification(env, docId);
+    const clientIp = context.request.headers.get('CF-Connecting-IP') || '';
+    const pyeongVal = String(data.pyeong || '');
+    const unitVal = data.areaUnit || '평';
+    const saved = await sendToDashboard(env, clientIp, [
+      { label: '이름', value: String(data.customerName || '').trim() },
+      { label: '연락처', value: String(data.phone || '') },
+      { label: '지역', value: String(data.region || '') },
+      { label: '서비스', value: String(data.serviceType || '') },
+      { label: '평수', value: pyeongVal ? (pyeongVal.includes(unitVal) ? pyeongVal : `${pyeongVal}${unitVal}`) : '' },
+      { label: '구조', value: String(data.dwellingInfo || '') },
+      { label: '베란다', value: data.balconyCount ? String(data.balconyCount) : '' },
+      { label: '추가서비스', value: Array.isArray(data.additionalServices) ? data.additionalServices.join(', ') : '' },
+      { label: '희망일', value: String(data.preferredDate || data.desiredDate || '') },
+      { label: '요청사항', value: String(data.content || '').trim() },
+    ]);
+    if (!saved.ok) throw new Error('dashboard save failed');
+    const docId = saved.id ? String(saved.id) : `inq-${Date.now()}`;
     const tTotal = Date.now() - tRequestStart;
     console.log(`[Server Timing] Total request lifecycle time: ${tTotal}ms`);
 
@@ -224,26 +109,3 @@ export async function onRequestPost(context: { request: Request; env: Record<str
   }
 }
 
-async function sendRealtimeNotification(env: Record<string, string>, inquiryId: string) {
-  const secret = env.PUBLISH_SECRET;
-  if (!secret) return;
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 3000);
-
-  try {
-    await fetch("https://homebalance-realtime.ondaclean91.workers.dev/publish", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${secret}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ type: "NEW_INQUIRY", id: inquiryId }),
-      signal: controller.signal,
-    });
-  } catch (e) {
-    console.error("Realtime notification error");
-  } finally {
-    clearTimeout(timeout);
-  }
-}
