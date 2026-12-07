@@ -75,7 +75,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <div className="flex items-center gap-2.5">
                 {/* Blog */}
                 <a
-                  href="https://blog.naver.com"
+                  href="https://blog.naver.com/qwema14"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="홈밸런스 네이버 블로그"
