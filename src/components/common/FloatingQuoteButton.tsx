@@ -5,6 +5,13 @@ export const FloatingQuoteButton: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  // 링크에 ?quote=1 이 있으면 견적 문의 창을 바로 열기 (인스타 프로필 링크 등)
+  useEffect(() => {
+    try {
+      if (new URLSearchParams(window.location.search).get("quote") === "1") setIsModalOpen(true);
+    } catch {}
+  }, []);
+
   useEffect(() => {
     const target = document.getElementById("original-quote-btn");
     if (!target) return;
